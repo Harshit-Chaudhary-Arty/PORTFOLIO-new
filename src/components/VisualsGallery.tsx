@@ -2,8 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { useCaptionTone } from "@/hooks/useCaptionTone";
-import { ScrollTrigger } from "@/lib/gsap-setup";
 import { projectsToVisualTiles } from "@/lib/visuals-tiles";
 import type { Project } from "@/lib/schemas/project";
 
@@ -11,7 +9,8 @@ const ROW_COUNT_OPTIONS = [3, 4, 5] as const;
 const DEFAULT_ROW_COUNT = 4;
 const MIN_ROW_COUNT = 3;
 const MAX_ROW_COUNT = 5;
-const ROW_COUNT_STORAGE_KEY = "visuals-row-count";
+const ROW_COUNT_STORAGE_KEY = "visuals-column-count-v2";
+const EAGER_COUNT = 4;
 
 type VisualsGalleryProps = {
   projects: Project[];
@@ -21,27 +20,18 @@ function clampRowCount(value: number) {
   return Math.min(MAX_ROW_COUNT, Math.max(MIN_ROW_COUNT, value));
 }
 
-function RowCountIcon({ count }: { count: number }) {
-  const width = count * 3 + 1;
-
+function ColumnBars({ count }: { count: 3 | 4 | 5 }) {
   return (
-    <svg
+    <span
       aria-hidden
-      viewBox={`0 0 ${width} 10`}
-      className="h-3.5 w-auto"
-      fill="currentColor"
+      className="inline-flex h-3.5 items-stretch gap-[3px]"
     >
-      {Array.from({ length: count }, (_, index) => (
-        <rect
-          key={index}
-          x={index * 3}
-          y="0"
-          width="1.5"
-          height="10"
-          rx="0.6"
-        />
-      ))}
-    </svg>
+      <span className="w-[2px] rounded-[1px] bg-current" />
+      <span className="w-[2px] rounded-[1px] bg-current" />
+      <span className="w-[2px] rounded-[1px] bg-current" />
+      {count >= 4 && <span className="w-[2px] rounded-[1px] bg-current" />}
+      {count >= 5 && <span className="w-[2px] rounded-[1px] bg-current" />}
+    </span>
   );
 }
 
@@ -55,8 +45,8 @@ function RowCountControl({
   return (
     <div
       role="radiogroup"
-      aria-label="Gallery rows"
-      className="flex items-center gap-2.5"
+      aria-label="Gallery columns"
+      className="flex items-center gap-3"
     >
       {ROW_COUNT_OPTIONS.map((count) => {
         const isActive = value === count;
@@ -67,15 +57,13 @@ function RowCountControl({
             type="button"
             role="radio"
             aria-checked={isActive}
-            aria-label={`${count} rows`}
+            aria-label={`${count} columns`}
             onClick={() => onChange(count)}
-            className={`transition-colors duration-[var(--duration-default)] ${
-              isActive
-                ? "text-foreground"
-                : "text-subtle hover:text-muted"
+            className={`p-0.5 transition-colors duration-[var(--duration-default)] ${
+              isActive ? "text-foreground" : "text-subtle hover:text-muted"
             }`}
           >
-            <RowCountIcon count={count} />
+            <ColumnBars count={count} />
           </button>
         );
       })}
@@ -89,43 +77,43 @@ function VisualTileCard({
   year,
   priority,
   sizes,
+  index,
 }: {
   src: string;
   caption: string;
   year: number;
   priority?: boolean;
   sizes: string;
+  index: number;
 }) {
-  const tone = useCaptionTone(src);
-  const textClass = tone === "light" ? "text-white" : "text-neutral-900";
-  const shadowClass =
-    tone === "light"
-      ? "drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]"
-      : "drop-shadow-[0_1px_6px_rgba(255,255,255,0.35)]";
+  const delayMs = Math.min(index, 12) * 70;
 
   return (
-    <article className="group mb-2.5 break-inside-avoid overflow-hidden rounded-xl md:mb-3">
+    <article
+      className="group mb-2.5 break-inside-avoid overflow-hidden rounded-xl motion-safe:animate-[visuals-fade-up_0.55s_ease-out_both] md:mb-3"
+      style={{ animationDelay: `${delayMs}ms` }}
+    >
       <div className="relative">
         <Image
           src={src}
           alt={caption}
-          width={800}
-          height={1000}
+          width={640}
+          height={800}
+          quality={70}
           className="h-auto w-full object-cover transition-transform duration-500 ease-[var(--ease-default)] group-hover:scale-[1.02]"
           sizes={sizes}
           priority={priority}
+          loading={priority ? "eager" : "lazy"}
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3.5 md:p-4">
-          <p
-            className={`min-w-0 text-[11px] font-medium leading-snug tracking-wide md:text-xs ${textClass} ${shadowClass}`}
-          >
-            {caption}
-          </p>
-          <p
-            className={`shrink-0 text-[10px] tabular-nums md:text-[11px] ${textClass} ${shadowClass} opacity-80`}
-          >
-            {year}
-          </p>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent pt-16">
+          <div className="flex items-end justify-between gap-3 p-3.5 md:p-4">
+            <p className="min-w-0 text-[11px] font-medium leading-snug tracking-wide text-white md:text-xs">
+              {caption}
+            </p>
+            <p className="shrink-0 text-[10px] tabular-nums text-white/80 md:text-[11px]">
+              {year}
+            </p>
+          </div>
         </div>
       </div>
     </article>
@@ -135,7 +123,7 @@ function VisualTileCard({
 export function VisualsGallery({ projects }: VisualsGalleryProps) {
   const tiles = projectsToVisualTiles(projects);
   const [rowCount, setRowCount] = useState(DEFAULT_ROW_COUNT);
-  const [rowCountReady, setRowCountReady] = useState(false);
+  const [isNarrow, setIsNarrow] = useState(false);
 
   useEffect(() => {
     const raw = window.localStorage.getItem(ROW_COUNT_STORAGE_KEY);
@@ -145,14 +133,19 @@ export function VisualsGallery({ projects }: VisualsGalleryProps) {
         setRowCount(clampRowCount(Math.round(stored)));
       }
     }
-    setRowCountReady(true);
   }, []);
 
   useEffect(() => {
-    if (!rowCountReady) return;
     window.localStorage.setItem(ROW_COUNT_STORAGE_KEY, String(rowCount));
-    requestAnimationFrame(() => ScrollTrigger.refresh());
-  }, [rowCount, rowCountReady]);
+  }, [rowCount]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 768px)");
+    const sync = () => setIsNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   if (tiles.length === 0) {
     return (
@@ -162,7 +155,11 @@ export function VisualsGallery({ projects }: VisualsGalleryProps) {
     );
   }
 
-  const columnWidth = `${Math.round(100 / rowCount)}vw`;
+  const columns = isNarrow ? Math.min(2, rowCount) : rowCount;
+  const sizes =
+    columns <= 2
+      ? "(max-width: 768px) 50vw, 40vw"
+      : `(max-width: 768px) 50vw, ${Math.round(100 / columns)}vw`;
 
   return (
     <div className="w-full">
@@ -174,7 +171,7 @@ export function VisualsGallery({ projects }: VisualsGalleryProps) {
       </div>
       <div
         className="w-full gap-2.5 md:gap-3"
-        style={{ columnCount: rowCount }}
+        style={{ columnCount: columns }}
         data-visuals-gallery
       >
         {tiles.map((tile, index) => (
@@ -183,8 +180,9 @@ export function VisualsGallery({ projects }: VisualsGalleryProps) {
             src={tile.src}
             caption={tile.caption}
             year={tile.year}
-            priority={index < rowCount}
-            sizes={columnWidth}
+            priority={index < EAGER_COUNT}
+            sizes={sizes}
+            index={index}
           />
         ))}
       </div>

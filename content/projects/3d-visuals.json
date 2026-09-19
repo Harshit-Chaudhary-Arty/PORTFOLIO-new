@@ -1,0 +1,16 @@
+{
+  "slug": "3d-visuals",
+  "title": "3D visuals",
+  "type": "graphic-design",
+  "category": "visuals",
+  "year": 2026,
+  "client": "3D visuals",
+  "description": "",
+  "tags": [
+    "visuals"
+  ],
+  "cover": "/media/3d-visuals/3D-visuals.webp",
+  "gallery": [],
+  "featured": true,
+  "order": 21
+}

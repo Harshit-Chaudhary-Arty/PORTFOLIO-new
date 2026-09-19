@@ -68,10 +68,12 @@ All tokens live in `src/app/globals.css` via Tailwind v4 `@theme`.
 
 ## Visuals
 
-- Continuous multi-column masonry (`columns-2` → `columns-5`), not project rows
+- Continuous multi-column masonry, not project rows
+- Default **4 columns** (toggle 3 / 4 / 5 in the gallery chrome)
 - Same `rounded-xl` tiles as logos
-- Caption bottom-left + year bottom-right on the image
-- Caption color auto-contrasts against the image (light on dark / dark on light)
+- Caption bottom-left + year bottom-right on a light gradient scrim
+- Lazy-load below the fold; first few tiles load eagerly
+- Simple CSS fade-up stagger on mount (no GSAP / ScrollTrigger — avoids stuck blank tiles)
 - One project = one tile (cover + title as caption)
 - Tiles are not links — no project detail page on click
 - **Admin:** `/admin/visuals` (Edit visuals) — bulk upload + caption grid, separate from `/admin` project editor
@@ -85,4 +87,5 @@ All tokens live in `src/app/globals.css` via Tailwind v4 `@theme`.
 
 - Category switch: opacity fade
 - Image hover: light scale (~1.03)
+- Logos + Visuals tiles: GSAP opacity/y reveal on scroll
 - Respect `prefers-reduced-motion`
