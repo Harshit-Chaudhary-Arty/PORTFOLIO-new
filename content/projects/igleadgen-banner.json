@@ -1,0 +1,16 @@
+{
+  "slug": "igleadgen-banner",
+  "title": "igleadgen banner",
+  "type": "graphic-design",
+  "category": "visuals",
+  "year": 2023,
+  "client": "igleadgen banner",
+  "description": "",
+  "tags": [
+    "visuals"
+  ],
+  "cover": "/media/igleadgen-banner/igleadgen_banner.webp",
+  "gallery": [],
+  "featured": true,
+  "order": 19
+}

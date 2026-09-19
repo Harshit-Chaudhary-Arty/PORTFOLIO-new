@@ -1,0 +1,16 @@
+{
+  "slug": "sigil-post-converted",
+  "title": "Experimental",
+  "type": "graphic-design",
+  "category": "visuals",
+  "year": 2026,
+  "client": "Experimental",
+  "description": "",
+  "tags": [
+    "visuals"
+  ],
+  "cover": "/media/sigil-post-converted/sigil-post_converted.webp",
+  "gallery": [],
+  "featured": true,
+  "order": 15
+}

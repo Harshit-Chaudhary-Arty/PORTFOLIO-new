@@ -1,0 +1,16 @@
+{
+  "slug": "brand-design-banner",
+  "title": "Brand Design banner",
+  "type": "graphic-design",
+  "category": "visuals",
+  "year": 2025,
+  "client": "Brand Design banner",
+  "description": "",
+  "tags": [
+    "visuals"
+  ],
+  "cover": "/media/brand-design-banner/Brand-Design-banner.webp",
+  "gallery": [],
+  "featured": true,
+  "order": 20
+}

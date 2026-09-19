@@ -1,0 +1,16 @@
+{
+  "slug": "fifa",
+  "title": "fifa",
+  "type": "graphic-design",
+  "category": "visuals",
+  "year": 2026,
+  "client": "fifa",
+  "description": "",
+  "tags": [
+    "visuals"
+  ],
+  "cover": "/media/fifa/fifa.webp",
+  "gallery": [],
+  "featured": true,
+  "order": 8
+}

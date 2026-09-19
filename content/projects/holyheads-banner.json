@@ -1,0 +1,16 @@
+{
+  "slug": "holyheads-banner",
+  "title": "Holyheads Banner",
+  "type": "graphic-design",
+  "category": "visuals",
+  "year": 2026,
+  "client": "Holyheads Banner",
+  "description": "",
+  "tags": [
+    "visuals"
+  ],
+  "cover": "/media/holyheads-banner/Holyheads_Banner.webp",
+  "gallery": [],
+  "featured": true,
+  "order": 17
+}
