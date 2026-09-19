@@ -1,0 +1,16 @@
+{
+  "slug": "klt-coll",
+  "title": "Hiphop Coll.",
+  "type": "graphic-design",
+  "category": "visuals",
+  "year": 2026,
+  "client": "Hiphop Coll.",
+  "description": "",
+  "tags": [
+    "visuals"
+  ],
+  "cover": "/media/klt-coll/klt_coll.webp",
+  "gallery": [],
+  "featured": true,
+  "order": 1
+}

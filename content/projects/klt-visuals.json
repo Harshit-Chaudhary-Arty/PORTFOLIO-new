@@ -1,0 +1,16 @@
+{
+  "slug": "klt-visuals",
+  "title": "Coll Visuals",
+  "type": "graphic-design",
+  "category": "visuals",
+  "year": 2026,
+  "client": "Coll Visuals",
+  "description": "",
+  "tags": [
+    "visuals"
+  ],
+  "cover": "/media/klt-visuals/klt_visuals.webp",
+  "gallery": [],
+  "featured": true,
+  "order": 7
+}

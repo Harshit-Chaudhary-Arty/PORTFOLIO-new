@@ -1,0 +1,24 @@
+{
+  "slug": "brand-identity-lumina",
+  "title": "Logo Design",
+  "type": "graphic-design",
+  "category": "logos",
+  "year": 2025,
+  "client": "Vedthra Co.",
+  "description": "Logo Design for Limited Liability - Fashion brand. ",
+  "tags": [
+    "branding",
+    "print",
+    "identity"
+  ],
+  "cover": "/media/brand-identity-lumina/Vedthra-Post.webp",
+  "gallery": [
+    "/media/brand-identity-lumina/Vedthra-Post2.webp",
+    "/media/brand-identity-lumina/Vedthra-Post4.webp",
+    "/media/brand-identity-lumina/Vedthra-Post3.webp",
+    "/media/brand-identity-lumina/Vedthra-Post5.webp"
+  ],
+  "featured": true,
+  "order": 3,
+  "website": "https://example.com"
+}

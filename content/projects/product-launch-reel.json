@@ -1,0 +1,15 @@
+{
+  "slug": "product-launch-reel",
+  "title": "Nova Product Launch Reel",
+  "type": "video",
+  "category": "videos",
+  "year": 2025,
+  "client": "Nova Tech",
+  "description": "60-second launch film combining motion graphics, product footage, and sound design for a consumer electronics release.",
+  "tags": ["motion", "editing", "sound"],
+  "cover": "/media/nova/cover.svg",
+  "gallery": ["/media/nova/01.svg", "/media/nova/02.svg"],
+  "video": "/media/nova/reel.mp4",
+  "featured": true,
+  "order": 2
+}

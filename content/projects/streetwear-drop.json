@@ -1,0 +1,14 @@
+{
+  "slug": "streetwear-drop",
+  "title": "Arc Apparel Drop",
+  "type": "graphic-design",
+  "category": "apparels",
+  "year": 2025,
+  "client": "Arc Collective",
+  "description": "Visual system and lookbook for a limited streetwear release — tags, packaging, and social assets.",
+  "tags": ["apparel", "packaging"],
+  "cover": "/media/arc/cover.svg",
+  "gallery": ["/media/arc/01.svg", "/media/arc/02.svg"],
+  "featured": true,
+  "order": 4
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "brand-design",
+  "title": "Brand Design",
+  "type": "graphic-design",
+  "category": "logos",
+  "year": 2025,
+  "client": "Qwickmeds",
+  "description": "Quick meds - Complete brand design.",
+  "tags": [
+    "Saas",
+    "Branding"
+  ],
+  "cover": "/media/brand-design/1750665210808--1-.webp",
+  "gallery": [
+    "/media/brand-design/QUICKMED1.png",
+    "/media/brand-design/1750665192953.webp",
+    "/media/brand-design/1750665192722.webp",
+    "/media/brand-design/1750665193607.webp"
+  ],
+  "featured": true,
+  "order": 6
+}

@@ -1,0 +1,14 @@
+ok I want to make a portfolio website to show off all my graphic desgin and video work. I have been doing as a freelancer from ver long.
+I have some refrences for the the portfolio website also. 
+
+I will be hosting it on vercel for now. So thats one thing to keep in mind.
+
+I will be really structured and like a CRM in sense of UX and design. 
+Really simple POLISHED AND INTUITIVE, JUST LIKE AS IF ITS MADE BYB A SENIOR UI/UX designer
+
+this is one of the refrence for it. 
+https://floriankiem.com/
+
+
+This is the the UI rules, once defined we want it consistent across the whole site.
+ui-rules.md (D:\PORTFOLIO\ui-rules.md)

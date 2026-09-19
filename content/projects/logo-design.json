@@ -1,0 +1,20 @@
+{
+  "slug": "logo-design",
+  "title": "Logo Design ",
+  "type": "graphic-design",
+  "category": "logos",
+  "year": 2025,
+  "client": "GYAN",
+  "description": "GYAN - Global MUN Network ",
+  "tags": [],
+  "cover": "/media/logo-design/NOSPACE-SHOWCASE-final.png",
+  "gallery": [
+    "/media/logo-design/final-post-1.png",
+    "/media/logo-design/final-post-2.png",
+    "/media/logo-design/post-final-4.png",
+    "/media/logo-design/GYAN-variations-SHOW.png",
+    "/media/logo-design/20241022_164047.jpg"
+  ],
+  "featured": true,
+  "order": 7
+}

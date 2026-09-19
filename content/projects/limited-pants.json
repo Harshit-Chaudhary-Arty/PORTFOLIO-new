@@ -1,0 +1,16 @@
+{
+  "slug": "limited-pants",
+  "title": "Liability Pants",
+  "type": "graphic-design",
+  "category": "visuals",
+  "year": 2026,
+  "client": "Liability Pants",
+  "description": "",
+  "tags": [
+    "visuals"
+  ],
+  "cover": "/media/limited-pants/limited_pants.webp",
+  "gallery": [],
+  "featured": true,
+  "order": 10
+}

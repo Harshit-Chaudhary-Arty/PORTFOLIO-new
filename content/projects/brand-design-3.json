@@ -1,0 +1,23 @@
+{
+  "slug": "brand-design-3",
+  "title": "Brand Design ",
+  "type": "graphic-design",
+  "category": "logos",
+  "year": 2026,
+  "client": "Limited Liability ",
+  "description": "",
+  "tags": [
+    "Fashion Brand",
+    "Streetwear Brand"
+  ],
+  "cover": "/media/brand-design-3/Limited-liability-POST-4.webp",
+  "gallery": [
+    "/media/brand-design-3/Limited-liability-POST.webp",
+    "/media/brand-design-3/limited_mock.webp",
+    "/media/brand-design-3/Limited-liability-POST-2.webp",
+    "/media/brand-design-3/Branding--Limited-Liability----lmtdliability-Recent-logo--branding-and-concept-visuals-done-for--1-.webp",
+    "/media/brand-design-3/Limited-liability-POST-3.webp"
+  ],
+  "featured": true,
+  "order": 5
+}

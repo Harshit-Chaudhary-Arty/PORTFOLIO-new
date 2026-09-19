@@ -1,0 +1,16 @@
+{
+  "slug": "summer",
+  "title": "Summer Coll.",
+  "type": "graphic-design",
+  "category": "visuals",
+  "year": 2026,
+  "client": "Summer Coll.",
+  "description": "",
+  "tags": [
+    "visuals"
+  ],
+  "cover": "/media/summer/summer.webp",
+  "gallery": [],
+  "featured": true,
+  "order": 8
+}

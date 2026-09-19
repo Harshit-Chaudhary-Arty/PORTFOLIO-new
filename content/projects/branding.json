@@ -1,0 +1,22 @@
+{
+  "slug": "branding",
+  "title": "Branding",
+  "type": "graphic-design",
+  "category": "logos",
+  "year": 2024,
+  "client": "Jab Cross Fitness",
+  "description": "",
+  "tags": [
+    "Combat",
+    "Gym",
+    "Fitness"
+  ],
+  "cover": "/media/branding/JCF-c1.2.png",
+  "gallery": [
+    "/media/branding/jcf-grid.png",
+    "/media/branding/JCF-POSTER.png",
+    "/media/branding/JCF-DRAFT-3.png"
+  ],
+  "featured": true,
+  "order": 9
+}

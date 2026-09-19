@@ -1,0 +1,19 @@
+{
+  "slug": "artyone-rebrand",
+  "title": "Artyone Rebrand",
+  "type": "graphic-design",
+  "category": "logos",
+  "year": 2026,
+  "client": "Artyone",
+  "description": "",
+  "tags": [],
+  "cover": "/media/artyone-rebrand/NEW-LOGO-TEST3.png",
+  "gallery": [
+    "/media/artyone-rebrand/NEW-LOGO-TEST4.png",
+    "/media/artyone-rebrand/Campaign-1.png",
+    "/media/artyone-rebrand/Campaign-2.png",
+    "/media/artyone-rebrand/Campaign-3.png"
+  ],
+  "featured": true,
+  "order": 1
+}

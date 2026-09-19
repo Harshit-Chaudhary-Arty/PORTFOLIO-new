@@ -1,0 +1,18 @@
+{
+  "slug": "brand-design-2",
+  "title": "Brand Design",
+  "type": "graphic-design",
+  "category": "logos",
+  "year": 2026,
+  "client": "Curerite ",
+  "description": "Curerite - Complete Brand and packaging design",
+  "tags": [],
+  "cover": "/media/brand-design-2/curerite-logo.png",
+  "gallery": [
+    "/media/brand-design-2/curerite-logo-2.png",
+    "/media/brand-design-2/CURITE-more-versions--3.png",
+    "/media/brand-design-2/CURITE-more-versions.png"
+  ],
+  "featured": true,
+  "order": 8
+}

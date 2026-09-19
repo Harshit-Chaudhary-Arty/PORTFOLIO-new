@@ -1,0 +1,14 @@
+{
+  "slug": "social-ad-suite",
+  "title": "Pulse Ad Suite",
+  "type": "graphic-design",
+  "category": "ads",
+  "year": 2024,
+  "client": "Pulse Health",
+  "description": "Paid social creative suite across static, carousel, and story formats for a wellness brand launch.",
+  "tags": ["ads", "social"],
+  "cover": "/media/pulse/cover.svg",
+  "gallery": ["/media/pulse/01.svg", "/media/pulse/02.svg", "/media/pulse/03.svg"],
+  "featured": true,
+  "order": 5
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "editorial-campaign",
+  "title": "Verde Editorial Campaign",
+  "type": "mixed",
+  "category": "creatives",
+  "year": 2024,
+  "client": "Verde Magazine",
+  "description": "Art direction and layout for a seasonal print campaign, paired with a social-first video cutdown series.",
+  "tags": ["editorial", "art direction", "social"],
+  "cover": "/media/verde/cover.svg",
+  "gallery": [
+    "/media/verde/01.svg",
+    "/media/verde/02.svg",
+    "/media/verde/03.svg"
+  ],
+  "video": "/media/verde/teaser.mp4",
+  "featured": true,
+  "order": 3
+}
