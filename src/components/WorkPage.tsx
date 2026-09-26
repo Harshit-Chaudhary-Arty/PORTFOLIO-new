@@ -44,19 +44,22 @@ export function WorkPage({ projectsByCategory }: WorkPageProps) {
   const isVisuals = activeCategory === "visuals";
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-background">
-      <TopBar />
-      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <CategoryRail
-          activeCategory={activeCategory}
-          availableIds={availableIds}
-          onCategoryChange={setActiveCategory}
-        />
-        <WorkCarousel
-          projects={projects}
-          categoryId={activeCategory}
-          categoryLabel={categoryLabel}
-        />
+    <div className="relative flex h-screen flex-col overflow-hidden bg-background">
+      <div className="page-glow" aria-hidden />
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+        <TopBar />
+        <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+          <CategoryRail
+            activeCategory={activeCategory}
+            availableIds={availableIds}
+            onCategoryChange={setActiveCategory}
+          />
+          <WorkCarousel
+            projects={projects}
+            categoryId={activeCategory}
+            categoryLabel={categoryLabel}
+          />
+        </div>
       </div>
 
       {showAdmin && (

@@ -33,7 +33,7 @@ export function CategoryRail({
                   <button
                     type="button"
                     onClick={() => onCategoryChange(category.id)}
-                    className={`block w-full rounded-lg px-3.5 py-1.5 text-left text-sm transition-colors duration-[var(--duration-default)] ${
+                    className={`block w-full rounded-lg px-3.5 py-1.5 text-left text-sm leading-tight transition-colors duration-[var(--duration-default)] ${
                       isActive
                         ? "rail-tab-active"
                         : "text-muted hover:bg-white/[0.04] hover:text-foreground"
