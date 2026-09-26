@@ -27,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <DevAdminLink />
         </SmoothScroll>
+        <div className="site-grain" aria-hidden />
       </body>
     </html>
   );
