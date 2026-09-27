@@ -54,6 +54,10 @@ export function WorkPage({ projectsByCategory }: WorkPageProps) {
             availableIds={availableIds}
             onCategoryChange={setActiveCategory}
           />
+          <div
+            aria-hidden
+            className="chrome-outer-corner pointer-events-none absolute top-14 left-44 z-20 hidden md:block lg:left-48"
+          />
           <WorkCarousel
             projects={projects}
             categoryId={activeCategory}

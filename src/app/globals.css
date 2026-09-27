@@ -114,6 +114,21 @@ html.lenis body {
   );
 }
 
+/* Fills the content's top-left so the rail stays square and the radius sits outside it. */
+.chrome-outer-corner {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  -webkit-mask-image: radial-gradient(
+    circle at 100% 100%,
+    transparent 12px,
+    #000 13px
+  );
+  mask-image: radial-gradient(circle at 100% 100%, transparent 12px, #000 13px);
+}
+
 .rail-tab-active {
   position: relative;
   overflow: hidden;

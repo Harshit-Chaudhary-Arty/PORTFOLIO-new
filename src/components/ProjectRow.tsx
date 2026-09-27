@@ -20,6 +20,7 @@ export function ProjectRow({ project, priority = false }: ProjectRowProps) {
   const { images, hiddenCount } = getVisibleProjectImages(project);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [rowWidth, setRowWidth] = useState(0);
 
   function openLightbox(index: number, isMoreTile: boolean) {
     const startIndex = isMoreTile ? MAX_ROW_IMAGES : index;
@@ -29,9 +30,12 @@ export function ProjectRow({ project, priority = false }: ProjectRowProps) {
 
   return (
     <section className="w-full">
-      <div className="mb-4 flex items-baseline justify-between gap-6">
-        <p className="text-sm text-foreground">{project.client}</p>
-        <p className="shrink-0 text-xs text-subtle">
+      <div
+        className="mb-4 flex items-baseline justify-between gap-6"
+        style={rowWidth > 0 ? { width: rowWidth } : undefined}
+      >
+        <p className="min-w-0 truncate text-sm text-foreground">{project.client}</p>
+        <p className="min-w-0 truncate text-right text-xs text-subtle">
           {project.title} · {project.year}
         </p>
       </div>
@@ -48,6 +52,7 @@ export function ProjectRow({ project, priority = false }: ProjectRowProps) {
             title={project.title}
             priority={priority}
             onImageClick={openLightbox}
+            onRowWidth={setRowWidth}
           />
 
           <ImageLightbox

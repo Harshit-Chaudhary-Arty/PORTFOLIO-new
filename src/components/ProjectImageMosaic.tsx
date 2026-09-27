@@ -12,6 +12,7 @@ type ProjectImageMosaicProps = {
   title: string;
   priority?: boolean;
   onImageClick: (index: number, isMoreTile: boolean) => void;
+  onRowWidth?: (width: number) => void;
 };
 
 export function ProjectImageMosaic({
@@ -20,6 +21,7 @@ export function ProjectImageMosaic({
   title,
   priority = false,
   onImageClick,
+  onRowWidth,
 }: ProjectImageMosaicProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
@@ -34,6 +36,14 @@ export function ProjectImageMosaic({
   const { tiles } = buildNaturalRowLayout(images, aspects, containerWidth);
   const tilesKey = tiles.map((tile) => tile.src).join("|");
 
+  const rowWidth =
+    tiles.reduce((sum, tile) => sum + tile.width, 0) +
+    Math.max(0, tiles.length - 1) * 6;
+
+  useEffect(() => {
+    if (!allMeasured || rowWidth <= 0) return;
+    onRowWidth?.(rowWidth);
+  }, [allMeasured, rowWidth, onRowWidth]);
   useEffect(() => {
     const node = containerRef.current;
     if (!node) return;
@@ -137,7 +147,7 @@ export function ProjectImageMosaic({
           ))}
         </div>
       ) : (
-        <div ref={rowRef} className="flex w-full items-end gap-1.5">
+        <div ref={rowRef} className="flex w-fit items-end gap-1.5">
           {tiles.map((tile, index) => {
             const moreTile = isLastWithMore(index);
 

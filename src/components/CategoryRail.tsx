@@ -22,7 +22,7 @@ export function CategoryRail({
   return (
     <>
       {/* Desktop: wider rail, tabs almost fill width with a small inset */}
-      <aside className="chrome-glass rail-glass hidden h-full w-44 shrink-0 flex-col px-1.5 py-2 md:flex lg:w-48 lg:px-2">
+      <aside className="chrome-glass rail-glass hidden h-full w-44 shrink-0 flex-col overflow-hidden px-1.5 py-2 md:flex lg:w-48 lg:px-2">
         <nav className="min-w-0 flex-1">
           <ul className="flex w-full flex-col gap-0.5">
             {visible.map((category) => {
