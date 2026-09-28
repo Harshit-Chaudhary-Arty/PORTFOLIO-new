@@ -62,42 +62,7 @@ export function WorkCarousel({
 
     ScrollTrigger.defaults({ scroller: wrapper });
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    let amount = 0;
-    let frame = 0;
-
-    const paintScrollFx = () => {
-      if (amount < 0.04) {
-        content.classList.remove("is-scroll-fx");
-        return;
-      }
-      const blur = (amount * 0.65).toFixed(2);
-      const shift = (amount * 1.25).toFixed(2);
-      content.style.setProperty("--scroll-blur", `${blur}px`);
-      content.style.setProperty("--scroll-chroma", `${shift}px`);
-      content.classList.add("is-scroll-fx");
-    };
-
-    const followScroll = () => {
-      const speed = Math.min(Math.abs(lenis.velocity) / 32, 1);
-      amount += (speed - amount) * (speed > amount ? 0.45 : 0.18);
-      paintScrollFx();
-      if (amount > 0.03 || speed > 0.02) {
-        frame = requestAnimationFrame(followScroll);
-      } else {
-        amount = 0;
-        frame = 0;
-        paintScrollFx();
-      }
-    };
-
-    const onScroll = () => {
-      ScrollTrigger.update();
-      if (reducedMotion || frame) return;
-      frame = requestAnimationFrame(followScroll);
-    };
+    const onScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onScroll);
 
     const onRefresh = () => lenis.resize();
@@ -105,8 +70,6 @@ export function WorkCarousel({
     ScrollTrigger.refresh();
 
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      content.classList.remove("is-scroll-fx");
       lenis.off("scroll", onScroll);
       ScrollTrigger.removeEventListener("refresh", onRefresh);
       ScrollTrigger.defaults({ scroller: document.body });
