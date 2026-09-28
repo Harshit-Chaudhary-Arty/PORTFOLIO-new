@@ -157,29 +157,29 @@ export function ProjectImageMosaic({
                 type="button"
                 data-reveal-tile
                 onClick={() => onImageClick(index, moreTile)}
-                className="group relative shrink-0 overflow-hidden rounded-xl opacity-0 will-change-transform"
+                className="relative z-0 shrink-0 opacity-0 will-change-transform hover:z-10"
                 style={{
                   width: tile.width,
                   height: tile.height,
                 }}
               >
-                <Image
-                  src={tile.src}
-                  alt={`${title} — ${index + 1}`}
-                  fill
-                  className={`object-cover transition-transform duration-300 ease-[var(--ease-default)] group-hover:scale-[1.03] ${
-                    moreTile ? "opacity-45" : ""
-                  }`}
-                  sizes={`${Math.round(tile.width)}px`}
-                  priority={priority && index === 0}
-                />
-                {moreTile && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/50">
-                    <span className="text-xl font-light text-white md:text-2xl">
-                      +{hiddenCount}
-                    </span>
-                  </div>
-                )}
+                <div className="tile-grow absolute inset-0 overflow-hidden rounded-xl">
+                  <Image
+                    src={tile.src}
+                    alt={`${title} — ${index + 1}`}
+                    fill
+                    className={`object-cover ${moreTile ? "opacity-45" : ""}`}
+                    sizes={`${Math.round(tile.width)}px`}
+                    priority={priority && index === 0}
+                  />
+                  {moreTile && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/50">
+                      <span className="text-xl font-light text-white md:text-2xl">
+                        +{hiddenCount}
+                      </span>
+                    </div>
+                  )}
+                </div>
               </button>
             );
           })}

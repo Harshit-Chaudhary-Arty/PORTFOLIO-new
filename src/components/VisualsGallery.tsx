@@ -90,29 +90,31 @@ function VisualTileCard({
 
   return (
     <article
-      className="group mb-2.5 break-inside-avoid overflow-hidden rounded-xl motion-safe:animate-[visuals-fade-up_0.55s_ease-out_both] md:mb-3"
+      className="relative z-0 mb-2.5 break-inside-avoid hover:z-10 motion-safe:animate-[visuals-fade-up_0.55s_ease-out_both] md:mb-3"
       style={{ animationDelay: `${delayMs}ms` }}
     >
-      <div className="relative">
-        <Image
-          src={src}
-          alt={caption}
-          width={640}
-          height={800}
-          quality={70}
-          className="h-auto w-full object-cover transition-transform duration-500 ease-[var(--ease-default)] group-hover:scale-[1.02]"
-          sizes={sizes}
-          priority={priority}
-          loading={priority ? "eager" : "lazy"}
-        />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent pt-16">
-          <div className="flex items-end justify-between gap-3 p-3.5 md:p-4">
-            <p className="min-w-0 text-[11px] font-medium leading-snug tracking-wide text-white md:text-xs">
-              {caption}
-            </p>
-            <p className="shrink-0 text-[10px] tabular-nums text-white/80 md:text-[11px]">
-              {year}
-            </p>
+      <div className="tile-grow overflow-hidden rounded-xl">
+        <div className="relative">
+          <Image
+            src={src}
+            alt={caption}
+            width={640}
+            height={800}
+            quality={70}
+            className="h-auto w-full object-cover"
+            sizes={sizes}
+            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent pt-16">
+            <div className="flex items-end justify-between gap-3 p-3.5 md:p-4">
+              <p className="min-w-0 text-[11px] font-medium leading-snug tracking-wide text-white md:text-xs">
+                {caption}
+              </p>
+              <p className="shrink-0 text-[10px] tabular-nums text-white/80 md:text-[11px]">
+                {year}
+              </p>
+            </div>
           </div>
         </div>
       </div>

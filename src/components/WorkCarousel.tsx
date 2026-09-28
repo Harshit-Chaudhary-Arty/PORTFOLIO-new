@@ -6,12 +6,11 @@ import { useEffect, useRef } from "react";
 import { ProjectRow } from "@/components/ProjectRow";
 import { VisualsGallery } from "@/components/VisualsGallery";
 import { ScrollTrigger } from "@/lib/gsap-setup";
-import type { CategoryId } from "@/lib/categories";
 import type { Project } from "@/lib/schemas/project";
 
 type WorkCarouselProps = {
   projects: Project[];
-  categoryId: CategoryId;
+  categoryId: string;
   categoryLabel: string;
 };
 
@@ -63,7 +62,42 @@ export function WorkCarousel({
 
     ScrollTrigger.defaults({ scroller: wrapper });
 
-    const onScroll = () => ScrollTrigger.update();
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    let amount = 0;
+    let frame = 0;
+
+    const paintScrollFx = () => {
+      if (amount < 0.04) {
+        content.classList.remove("is-scroll-fx");
+        return;
+      }
+      const blur = (amount * 0.65).toFixed(2);
+      const shift = (amount * 1.25).toFixed(2);
+      content.style.setProperty("--scroll-blur", `${blur}px`);
+      content.style.setProperty("--scroll-chroma", `${shift}px`);
+      content.classList.add("is-scroll-fx");
+    };
+
+    const followScroll = () => {
+      const speed = Math.min(Math.abs(lenis.velocity) / 32, 1);
+      amount += (speed - amount) * (speed > amount ? 0.45 : 0.18);
+      paintScrollFx();
+      if (amount > 0.03 || speed > 0.02) {
+        frame = requestAnimationFrame(followScroll);
+      } else {
+        amount = 0;
+        frame = 0;
+        paintScrollFx();
+      }
+    };
+
+    const onScroll = () => {
+      ScrollTrigger.update();
+      if (reducedMotion || frame) return;
+      frame = requestAnimationFrame(followScroll);
+    };
     lenis.on("scroll", onScroll);
 
     const onRefresh = () => lenis.resize();
@@ -71,6 +105,8 @@ export function WorkCarousel({
     ScrollTrigger.refresh();
 
     return () => {
+      if (frame) cancelAnimationFrame(frame);
+      content.classList.remove("is-scroll-fx");
       lenis.off("scroll", onScroll);
       ScrollTrigger.removeEventListener("refresh", onRefresh);
       ScrollTrigger.defaults({ scroller: document.body });
@@ -116,8 +152,8 @@ export function WorkCarousel({
               transition={{ duration: 0.25 }}
               className={
                 isVisuals
-                  ? "w-full"
-                  : "flex w-full flex-col gap-10 md:gap-12 lg:gap-14"
+                  ? "w-full pt-12"
+                  : "flex w-full flex-col gap-10 pt-12 md:gap-12 lg:gap-14"
               }
             >
               {isVisuals ? (

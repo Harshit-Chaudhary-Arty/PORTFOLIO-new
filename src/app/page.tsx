@@ -12,5 +12,7 @@ export default function HomePage() {
     ]),
   ) as Record<CategoryId, ReturnType<typeof getProjectsByCategory>>;
 
-  return <WorkPage projectsByCategory={projectsByCategory} />;
+  return (
+    <WorkPage section="design" projectsByCategory={projectsByCategory} />
+  );
 }

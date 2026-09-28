@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CategoryRail } from "@/components/CategoryRail";
 import { TopBar } from "@/components/TopBar";
 import { WorkCarousel } from "@/components/WorkCarousel";
 import { isDevAdminEnabled } from "@/lib/admin/dev-only";
 import { CATEGORIES, type CategoryId } from "@/lib/categories";
 import type { Project } from "@/lib/schemas/project";
+import { tabsForSection, type SectionId } from "@/lib/sections";
 
 type WorkPageProps = {
+  section: SectionId;
   projectsByCategory: Record<CategoryId, Project[]>;
 };
 
@@ -24,23 +26,31 @@ function firstAvailableCategory(
   return CATEGORIES[0].id;
 }
 
-export function WorkPage({ projectsByCategory }: WorkPageProps) {
-  const availableIds = useMemo(
+export function WorkPage({ section, projectsByCategory }: WorkPageProps) {
+  const designTabs = useMemo(
     () =>
-      CATEGORIES.filter((category) => projectsByCategory[category.id]?.length)
-        .map((category) => category.id),
+      CATEGORIES.filter((category) => projectsByCategory[category.id]?.length).map(
+        (category) => ({ id: category.id, label: category.label }),
+      ),
     [projectsByCategory],
   );
 
-  const [activeCategory, setActiveCategory] = useState<CategoryId>(() =>
-    firstAvailableCategory(projectsByCategory),
-  );
+  const sectionTabs = section === "design" ? designTabs : tabsForSection(section);
 
-  const categoryLabel =
-    CATEGORIES.find((c) => c.id === activeCategory)?.label ?? activeCategory;
+  const [activeId, setActiveId] = useState(() => sectionTabs[0]?.id ?? "");
 
-  const projects = projectsByCategory[activeCategory] ?? [];
-  const showAdmin = isDevAdminEnabled();
+  useEffect(() => {
+    setActiveId(sectionTabs[0]?.id ?? "");
+  }, [section]);
+
+  const activeTab =
+    sectionTabs.find((tab) => tab.id === activeId) ?? sectionTabs[0];
+  const activeCategory = (activeTab?.id ?? "") as CategoryId;
+  const categoryLabel = activeTab?.label ?? "";
+  const projects =
+    section === "design" ? (projectsByCategory[activeCategory] ?? []) : [];
+
+  const showAdmin = isDevAdminEnabled() && section === "design";
   const isVisuals = activeCategory === "visuals";
 
   return (
@@ -50,9 +60,9 @@ export function WorkPage({ projectsByCategory }: WorkPageProps) {
         <TopBar />
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
           <CategoryRail
-            activeCategory={activeCategory}
-            availableIds={availableIds}
-            onCategoryChange={setActiveCategory}
+            tabs={sectionTabs}
+            activeId={activeTab?.id ?? ""}
+            onChange={setActiveId}
           />
           <div
             aria-hidden
@@ -60,7 +70,7 @@ export function WorkPage({ projectsByCategory }: WorkPageProps) {
           />
           <WorkCarousel
             projects={projects}
-            categoryId={activeCategory}
+            categoryId={activeTab?.id ?? section}
             categoryLabel={categoryLabel}
           />
         </div>
