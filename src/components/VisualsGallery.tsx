@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import { projectsToVisualTiles } from "@/lib/visuals-tiles";
 import type { Project } from "@/lib/schemas/project";
 
-const ROW_COUNT_OPTIONS = [3, 4, 5] as const;
+const ROW_COUNT_OPTIONS = [4, 5, 6] as const;
 const DEFAULT_ROW_COUNT = 4;
-const MIN_ROW_COUNT = 3;
-const MAX_ROW_COUNT = 5;
-const ROW_COUNT_STORAGE_KEY = "visuals-column-count-v2";
+const MIN_ROW_COUNT = 4;
+const MAX_ROW_COUNT = 6;
+const ROW_COUNT_STORAGE_KEY = "visuals-column-count-v4";
 const EAGER_COUNT = 4;
 
 type VisualsGalleryProps = {
@@ -20,7 +20,7 @@ function clampRowCount(value: number) {
   return Math.min(MAX_ROW_COUNT, Math.max(MIN_ROW_COUNT, value));
 }
 
-function ColumnBars({ count }: { count: 3 | 4 | 5 }) {
+function ColumnBars({ count }: { count: 4 | 5 | 6 }) {
   return (
     <span
       aria-hidden
@@ -29,8 +29,9 @@ function ColumnBars({ count }: { count: 3 | 4 | 5 }) {
       <span className="w-[2px] rounded-[1px] bg-current" />
       <span className="w-[2px] rounded-[1px] bg-current" />
       <span className="w-[2px] rounded-[1px] bg-current" />
-      {count >= 4 && <span className="w-[2px] rounded-[1px] bg-current" />}
+      <span className="w-[2px] rounded-[1px] bg-current" />
       {count >= 5 && <span className="w-[2px] rounded-[1px] bg-current" />}
+      {count >= 6 && <span className="w-[2px] rounded-[1px] bg-current" />}
     </span>
   );
 }
@@ -90,33 +91,25 @@ function VisualTileCard({
 
   return (
     <article
-      className="relative z-0 mb-2.5 break-inside-avoid hover:z-10 motion-safe:animate-[visuals-fade-up_0.55s_ease-out_both] md:mb-3"
+      className="relative z-0 mb-4 break-inside-avoid hover:z-10 motion-safe:animate-[visuals-fade-up_0.55s_ease-out_both] md:mb-5"
       style={{ animationDelay: `${delayMs}ms` }}
     >
-      <div className="tile-grow overflow-hidden rounded-[2px]">
-        <div className="relative">
-          <Image
-            src={src}
-            alt={caption}
-            width={640}
-            height={800}
-            quality={70}
-            className="h-auto w-full object-cover"
-            sizes={sizes}
-            priority={priority}
-            loading={priority ? "eager" : "lazy"}
-          />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent pt-16">
-            <div className="flex items-end justify-between gap-3 p-3.5 md:p-4">
-              <p className="min-w-0 text-xs leading-snug text-white">
-                {caption}
-              </p>
-              <p className="shrink-0 text-xs tabular-nums text-white/80">
-                {year}
-              </p>
-            </div>
-          </div>
-        </div>
+      <div className="tile-grow peer overflow-hidden rounded-[2px]">
+        <Image
+          src={src}
+          alt={caption}
+          width={640}
+          height={800}
+          quality={70}
+          className="h-auto w-full"
+          sizes={sizes}
+          priority={priority}
+          loading={priority ? "eager" : "lazy"}
+        />
+      </div>
+      <div className="mt-2 flex items-baseline justify-between gap-3 text-muted transition-colors duration-[var(--duration-default)] peer-hover:text-foreground">
+        <p className="min-w-0 text-xs leading-snug">{caption}</p>
+        <p className="shrink-0 text-xs tabular-nums">{year}</p>
       </div>
     </article>
   );
@@ -172,7 +165,7 @@ export function VisualsGallery({ projects }: VisualsGalleryProps) {
         />
       </div>
       <div
-        className="w-full gap-2.5 md:gap-3"
+        className="w-full gap-4 md:gap-5"
         style={{ columnCount: columns }}
         data-visuals-gallery
       >

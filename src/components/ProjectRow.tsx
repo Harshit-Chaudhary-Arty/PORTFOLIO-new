@@ -5,8 +5,6 @@ import { ImageLightbox } from "@/components/ImageLightbox";
 import { ProjectImageMosaic } from "@/components/ProjectImageMosaic";
 import {
   getProjectImages,
-  getVisibleProjectImages,
-  MAX_ROW_IMAGES,
 } from "@/lib/project-row-layout";
 import type { Project } from "@/lib/schemas/project";
 
@@ -17,14 +15,12 @@ type ProjectRowProps = {
 
 export function ProjectRow({ project, priority = false }: ProjectRowProps) {
   const allImages = getProjectImages(project);
-  const { images, hiddenCount } = getVisibleProjectImages(project);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [rowWidth, setRowWidth] = useState(0);
 
-  function openLightbox(index: number, isMoreTile: boolean) {
-    const startIndex = isMoreTile ? MAX_ROW_IMAGES : index;
-    setLightboxIndex(Math.min(startIndex, allImages.length - 1));
+  function openLightbox(index: number) {
+    setLightboxIndex(Math.min(Math.max(index, 0), Math.max(allImages.length - 1, 0)));
     setLightboxOpen(true);
   }
 
@@ -40,15 +36,14 @@ export function ProjectRow({ project, priority = false }: ProjectRowProps) {
         </p>
       </div>
 
-      {images.length === 0 ? (
+      {allImages.length === 0 ? (
         <div className="flex h-[200px] w-full items-center justify-center rounded-[2px] border border-dashed border-border md:h-[260px]">
           <span className="text-xs text-subtle">No images yet</span>
         </div>
       ) : (
         <>
           <ProjectImageMosaic
-            images={images}
-            hiddenCount={hiddenCount}
+            images={allImages}
             title={project.title}
             priority={priority}
             onImageClick={openLightbox}

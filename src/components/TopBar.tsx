@@ -32,8 +32,8 @@ export function TopBar({ tabs = [], activeTabId, onTabChange }: TopBarProps) {
   const showTabs = Boolean(tabs.length > 0 && onTabChange);
 
   return (
-    <header className="shrink-0 bg-background px-4 py-3 max-[380px]:px-3 md:px-8 lg:px-10">
-      <div className={rowClass}>
+    <header className="shrink-0 bg-background px-12 py-3 md:px-24 lg:px-40">
+      <div className={`${rowClass} w-full`}>
         <nav className="flex items-center gap-5 md:gap-6" aria-label="Site">
           {SECTIONS.map((section) => {
             const isActive =
@@ -67,7 +67,9 @@ export function TopBar({ tabs = [], activeTabId, onTabChange }: TopBarProps) {
             );
           })}
         </nav>
-        <ThemeToggle />
+        <div className="ml-auto shrink-0">
+          <ThemeToggle />
+        </div>
       </div>
 
       {showTabs && (

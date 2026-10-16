@@ -1,4 +1,5 @@
 import { CATEGORIES, type CategoryId } from "@/lib/categories";
+import { listApparelImages } from "@/lib/apparels";
 import { getProjectsByCategory } from "@/lib/projects";
 import { WorkPage } from "@/components/WorkPage";
 
@@ -13,6 +14,10 @@ export default function HomePage() {
   ) as Record<CategoryId, ReturnType<typeof getProjectsByCategory>>;
 
   return (
-    <WorkPage section="design" projectsByCategory={projectsByCategory} />
+    <WorkPage
+      section="design"
+      projectsByCategory={projectsByCategory}
+      apparelImages={listApparelImages()}
+    />
   );
 }

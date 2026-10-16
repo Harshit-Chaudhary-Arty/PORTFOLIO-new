@@ -8,16 +8,14 @@ import { gsap, ScrollTrigger } from "@/lib/gsap-setup";
 
 type ProjectImageMosaicProps = {
   images: string[];
-  hiddenCount: number;
   title: string;
   priority?: boolean;
-  onImageClick: (index: number, isMoreTile: boolean) => void;
+  onImageClick: (index: number) => void;
   onRowWidth?: (width: number) => void;
 };
 
 export function ProjectImageMosaic({
   images,
-  hiddenCount,
   title,
   priority = false,
   onImageClick,
@@ -33,7 +31,11 @@ export function ProjectImageMosaic({
   );
 
   const allMeasured = images.every((src) => dimensions[src]);
-  const { tiles } = buildNaturalRowLayout(images, aspects, containerWidth);
+  const { tiles, hiddenCount } = buildNaturalRowLayout(
+    images,
+    aspects,
+    containerWidth,
+  );
   const tilesKey = tiles.map((tile) => tile.src).join("|");
 
   const rowWidth =
@@ -156,7 +158,9 @@ export function ProjectImageMosaic({
                 key={tile.src}
                 type="button"
                 data-reveal-tile
-                onClick={() => onImageClick(index, moreTile)}
+                onClick={() =>
+                  onImageClick(moreTile ? tiles.length : index)
+                }
                 className="relative z-0 shrink-0 opacity-0 will-change-transform hover:z-10"
                 style={{
                   width: tile.width,

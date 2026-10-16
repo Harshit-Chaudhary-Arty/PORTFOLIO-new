@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { TopBar } from "@/components/TopBar";
 import { WorkCarousel } from "@/components/WorkCarousel";
+import type { ApparelImage } from "@/lib/apparel-image";
 import { isDevAdminEnabled } from "@/lib/admin/dev-only";
 import { CATEGORIES, type CategoryId } from "@/lib/categories";
 import type { Project } from "@/lib/schemas/project";
@@ -12,6 +13,7 @@ import { tabsForSection, type SectionId } from "@/lib/sections";
 type WorkPageProps = {
   section: SectionId;
   projectsByCategory: Record<CategoryId, Project[]>;
+  apparelImages?: ApparelImage[];
 };
 
 function firstAvailableCategory(
@@ -25,10 +27,17 @@ function firstAvailableCategory(
   return CATEGORIES[0].id;
 }
 
-export function WorkPage({ section, projectsByCategory }: WorkPageProps) {
+export function WorkPage({
+  section,
+  projectsByCategory,
+  apparelImages = [],
+}: WorkPageProps) {
   const designTabs = useMemo(
     () =>
-      CATEGORIES.filter((category) => projectsByCategory[category.id]?.length).map(
+      CATEGORIES.filter(
+        (category) =>
+          category.id === "apparels" || projectsByCategory[category.id]?.length,
+      ).map(
         (category) => ({ id: category.id, label: category.label }),
       ),
     [projectsByCategory],
@@ -50,7 +59,18 @@ export function WorkPage({ section, projectsByCategory }: WorkPageProps) {
     section === "design" ? (projectsByCategory[activeCategory] ?? []) : [];
 
   const showAdmin = isDevAdminEnabled() && section === "design";
-  const isVisuals = activeCategory === "visuals";
+  const editHref =
+    activeCategory === "visuals"
+      ? "/admin/visuals"
+      : activeCategory === "apparels"
+        ? "/admin/apparels"
+        : "/admin";
+  const editLabel =
+    activeCategory === "visuals"
+      ? "Edit visuals"
+      : activeCategory === "apparels"
+        ? "Edit apparels"
+        : "Edit projects";
 
   return (
     <div className="relative flex h-screen flex-col overflow-hidden bg-background">
@@ -65,16 +85,17 @@ export function WorkPage({ section, projectsByCategory }: WorkPageProps) {
             projects={projects}
             categoryId={activeTab?.id ?? section}
             categoryLabel={categoryLabel}
+            apparelImages={apparelImages}
           />
         </div>
       </div>
 
       {showAdmin && (
         <Link
-          href={isVisuals ? "/admin/visuals" : "/admin"}
+          href={editHref}
           className="fixed bottom-4 right-4 z-50 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-muted transition-colors hover:border-foreground hover:text-foreground"
         >
-          {isVisuals ? "Edit visuals" : "Edit projects"}
+          {editLabel}
         </Link>
       )}
     </div>

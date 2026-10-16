@@ -4,7 +4,9 @@ import Lenis from "lenis";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { ProjectRow } from "@/components/ProjectRow";
+import { ApparelGallery } from "@/components/ApparelGallery";
 import { VisualsGallery } from "@/components/VisualsGallery";
+import type { ApparelImage } from "@/lib/apparel-image";
 import { ScrollTrigger } from "@/lib/gsap-setup";
 import type { Project } from "@/lib/schemas/project";
 
@@ -12,12 +14,14 @@ type WorkCarouselProps = {
   projects: Project[];
   categoryId: string;
   categoryLabel: string;
+  apparelImages?: ApparelImage[];
 };
 
 export function WorkCarousel({
   projects,
   categoryId,
   categoryLabel,
+  apparelImages = [],
 }: WorkCarouselProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -88,18 +92,21 @@ export function WorkCarousel({
   }, [categoryLabel, categoryId, projects.length]);
 
   const isVisuals = categoryId === "visuals";
+  const isApparels = categoryId === "apparels";
 
   return (
     <div
       ref={wrapperRef}
       data-lenis-work-scroll
-      className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+      className="min-h-0 flex-1 overflow-x-clip overflow-y-auto overscroll-contain"
     >
       <div
         ref={contentRef}
-        className="px-4 pb-16 pt-2 max-[380px]:px-3 md:px-8 md:pb-20 lg:px-10"
+        className="px-12 pt-2 pb-16 md:px-24 md:pb-20 lg:px-40"
       >
-        {projects.length === 0 ? (
+        {isApparels ? (
+          <ApparelGallery images={apparelImages} />
+        ) : projects.length === 0 ? (
           <div className="flex min-h-[40vh] items-center justify-center">
             <p className="text-sm text-muted">
               No work in {categoryLabel} yet.
