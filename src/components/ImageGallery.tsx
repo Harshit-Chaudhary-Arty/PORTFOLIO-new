@@ -17,7 +17,7 @@ export function ImageGallery({ images, title }: ImageGalleryProps) {
 
   return (
     <div className="space-y-4">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-card">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-card">
         <Image
           src={images[activeIndex]}
           alt={`${title} — image ${activeIndex + 1}`}
@@ -34,10 +34,8 @@ export function ImageGallery({ images, title }: ImageGalleryProps) {
               key={src}
               type="button"
               onClick={() => setActiveIndex(index)}
-              className={`relative aspect-[4/3] overflow-hidden rounded-lg border transition-colors duration-[var(--duration-default)] ${
-                index === activeIndex
-                  ? "border-foreground"
-                  : "border-border hover:border-muted"
+              className={`relative aspect-[4/3] overflow-hidden rounded-[2px] ${
+                index === activeIndex ? "" : "opacity-60 hover:opacity-100"
               }`}
               aria-label={`View image ${index + 1}`}
               aria-pressed={index === activeIndex}

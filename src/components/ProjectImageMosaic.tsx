@@ -141,7 +141,7 @@ export function ProjectImageMosaic({
           {images.slice(0, 4).map((src, index) => (
             <div
               key={src}
-              className="animate-pulse flex-1 rounded-xl bg-surface"
+              className="animate-pulse flex-1 rounded-[2px] bg-surface"
               style={{ animationDelay: `${index * 80}ms` }}
             />
           ))}
@@ -163,7 +163,7 @@ export function ProjectImageMosaic({
                   height: tile.height,
                 }}
               >
-                <div className="tile-grow absolute inset-0 overflow-hidden rounded-xl">
+                <div className="tile-grow absolute inset-0 overflow-hidden rounded-[2px]">
                   <Image
                     src={tile.src}
                     alt={`${title} — ${index + 1}`}
@@ -174,7 +174,7 @@ export function ProjectImageMosaic({
                   />
                   {moreTile && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/50">
-                      <span className="text-xl font-light text-white md:text-2xl">
+                      <span className="text-sm text-white">
                         +{hiddenCount}
                       </span>
                     </div>

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { CategoryRail } from "@/components/CategoryRail";
 import { TopBar } from "@/components/TopBar";
 import { WorkCarousel } from "@/components/WorkCarousel";
 import { isDevAdminEnabled } from "@/lib/admin/dev-only";
@@ -55,19 +54,13 @@ export function WorkPage({ section, projectsByCategory }: WorkPageProps) {
 
   return (
     <div className="relative flex h-screen flex-col overflow-hidden bg-background">
-      <div className="page-glow" aria-hidden />
       <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-        <TopBar />
-        <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-          <CategoryRail
-            tabs={sectionTabs}
-            activeId={activeTab?.id ?? ""}
-            onChange={setActiveId}
-          />
-          <div
-            aria-hidden
-            className="chrome-outer-corner pointer-events-none absolute top-14 left-44 z-20 hidden md:block lg:left-48"
-          />
+        <TopBar
+          tabs={sectionTabs}
+          activeTabId={activeTab?.id ?? ""}
+          onTabChange={setActiveId}
+        />
+        <div className="flex min-h-0 flex-1 flex-col">
           <WorkCarousel
             projects={projects}
             categoryId={activeTab?.id ?? section}

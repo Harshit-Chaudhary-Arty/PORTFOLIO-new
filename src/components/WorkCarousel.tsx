@@ -97,11 +97,11 @@ export function WorkCarousel({
     >
       <div
         ref={contentRef}
-        className="px-5 pb-16 pt-2 md:px-8 md:pb-20 lg:px-10"
+        className="px-4 pb-16 pt-2 max-[380px]:px-3 md:px-8 md:pb-20 lg:px-10"
       >
         {projects.length === 0 ? (
           <div className="flex min-h-[40vh] items-center justify-center">
-            <p className="text-sm text-subtle">
+            <p className="text-sm text-muted">
               No work in {categoryLabel} yet.
             </p>
           </div>
@@ -115,8 +115,8 @@ export function WorkCarousel({
               transition={{ duration: 0.25 }}
               className={
                 isVisuals
-                  ? "w-full pt-12"
-                  : "flex w-full flex-col gap-10 pt-12 md:gap-12 lg:gap-14"
+                  ? "w-full pt-6"
+                  : "flex w-full flex-col gap-10 pt-6 md:gap-12 lg:gap-14"
               }
             >
               {isVisuals ? (

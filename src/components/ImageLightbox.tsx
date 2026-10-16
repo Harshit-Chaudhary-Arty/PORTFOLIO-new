@@ -75,7 +75,7 @@ export function ImageLightbox({
         ×
       </button>
 
-      <p className="absolute top-5 left-1/2 -translate-x-1/2 text-sm text-white/50">
+      <p className="absolute top-5 left-1/2 -translate-x-1/2 text-xs text-white/50">
         {index + 1} / {images.length}
       </p>
 

@@ -133,7 +133,7 @@ export function AdminProjectList({ projects: initial }: AdminProjectListProps) {
 
                   <Link
                     href={`/admin/projects/${project.slug}`}
-                    className="flex min-w-0 flex-1 items-center justify-between rounded-md px-2 py-1.5 transition-colors hover:bg-white/5"
+                    className="flex min-w-0 flex-1 items-center justify-between rounded-md px-2 py-1.5 transition-colors hover:bg-foreground/5"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm text-foreground">

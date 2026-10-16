@@ -8,7 +8,7 @@ type VideoPlayerProps = {
 
 export function VideoPlayer({ src, poster, title }: VideoPlayerProps) {
   return (
-    <div className="overflow-hidden rounded-2xl bg-card">
+    <div className="overflow-hidden rounded-[2px] bg-card">
       <video
         className="aspect-video w-full"
         controls

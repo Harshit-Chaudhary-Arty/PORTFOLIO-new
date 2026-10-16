@@ -93,7 +93,7 @@ function VisualTileCard({
       className="relative z-0 mb-2.5 break-inside-avoid hover:z-10 motion-safe:animate-[visuals-fade-up_0.55s_ease-out_both] md:mb-3"
       style={{ animationDelay: `${delayMs}ms` }}
     >
-      <div className="tile-grow overflow-hidden rounded-xl">
+      <div className="tile-grow overflow-hidden rounded-[2px]">
         <div className="relative">
           <Image
             src={src}
@@ -108,10 +108,10 @@ function VisualTileCard({
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent pt-16">
             <div className="flex items-end justify-between gap-3 p-3.5 md:p-4">
-              <p className="min-w-0 text-[11px] font-medium leading-snug tracking-wide text-white md:text-xs">
+              <p className="min-w-0 text-xs leading-snug text-white">
                 {caption}
               </p>
-              <p className="shrink-0 text-[10px] tabular-nums text-white/80 md:text-[11px]">
+              <p className="shrink-0 text-xs tabular-nums text-white/80">
                 {year}
               </p>
             </div>
@@ -152,7 +152,7 @@ export function VisualsGallery({ projects }: VisualsGalleryProps) {
   if (tiles.length === 0) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <p className="text-sm text-subtle">No visuals yet.</p>
+        <p className="text-sm text-muted">No visuals yet.</p>
       </div>
     );
   }

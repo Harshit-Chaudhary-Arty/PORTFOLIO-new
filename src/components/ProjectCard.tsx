@@ -14,7 +14,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <Link href={`/work/${project.slug}`} className="group block">
-      <article className="overflow-hidden rounded-lg border border-border bg-surface transition-colors duration-[var(--duration-default)] group-hover:border-foreground/20">
+      <article className="overflow-hidden rounded-[2px] bg-surface">
         <div className={`relative overflow-hidden ${aspectClass}`}>
           <Image
             src={project.cover}
@@ -25,10 +25,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
           />
         </div>
         <div className="p-4 md:p-6">
-          <h2 className="text-base font-medium tracking-tight text-foreground">
+          <h2 className="text-sm text-foreground">
             {project.title}
           </h2>
-          <p className="mt-1 font-mono text-xs uppercase tracking-wider text-subtle">
+          <p className="mt-1 text-xs text-muted">
             {project.client} · {project.year}
           </p>
           {project.tags.length > 0 && (
@@ -36,7 +36,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-border px-2 py-0.5 font-mono text-xs uppercase tracking-wider text-subtle"
+                  className="rounded-full border border-border px-2 py-0.5 text-xs text-muted"
                 >
                   {tag}
                 </span>

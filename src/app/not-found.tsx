@@ -6,7 +6,7 @@ export default function NotFound() {
     <div className="flex min-h-screen flex-col bg-background">
       <TopBar />
       <main className="mx-auto flex flex-1 flex-col justify-center px-6 py-16 md:px-10">
-        <h1 className="text-2xl font-normal tracking-tight text-foreground">
+        <h1 className="text-title font-normal tracking-tight text-foreground">
           Page not found
         </h1>
         <p className="mt-4 text-sm text-muted">

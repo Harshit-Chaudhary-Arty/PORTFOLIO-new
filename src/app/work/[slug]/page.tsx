@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 md:px-10 md:py-16">
         <Link
           href="/"
-          className="text-sm text-muted transition-opacity hover:text-foreground"
+          className="text-sm text-muted transition-colors hover:text-foreground"
         >
           ← Back
         </Link>
@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <p className="text-xs text-muted">
             {project.client} · {project.year}
           </p>
-          <h1 className="mt-2 text-2xl font-normal tracking-tight text-foreground">
+          <h1 className="mt-2 text-title font-normal tracking-tight text-foreground">
             {project.title}
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-muted">
@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </p>
         </header>
 
-        <div className="mt-10 overflow-hidden rounded-2xl bg-card">
+        <div className="mt-10 overflow-hidden rounded-[2px] bg-card">
           <div className="relative aspect-[4/3] w-full">
             <Image
               src={project.cover}

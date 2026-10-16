@@ -269,7 +269,7 @@ export function ProjectEditor({ project, isNew = false }: ProjectEditorProps) {
             className="mt-1 w-full border-b border-border bg-transparent py-2 text-sm text-foreground focus:border-foreground focus:outline-none"
           >
             {CATEGORIES.map((cat) => (
-              <option key={cat.id} value={cat.id} className="bg-black">
+              <option key={cat.id} value={cat.id} className="bg-background text-foreground">
                 {cat.label}
               </option>
             ))}

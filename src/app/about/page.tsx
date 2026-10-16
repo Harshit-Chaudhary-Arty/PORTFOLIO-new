@@ -12,7 +12,7 @@ export default function AboutPage() {
     <div className="flex min-h-screen flex-col bg-background">
       <TopBar />
       <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16 md:px-10 md:py-24">
-        <h1 className="text-2xl font-normal tracking-tight text-foreground">
+        <h1 className="text-title font-normal tracking-tight text-foreground">
           About
         </h1>
         <div className="mt-8 space-y-4 text-sm leading-relaxed text-muted">

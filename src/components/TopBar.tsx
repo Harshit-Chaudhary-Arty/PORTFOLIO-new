@@ -2,39 +2,39 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { SECTIONS } from "@/lib/sections";
 
-const links = [
+const pageLinks = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
-function isSectionPath(pathname: string) {
-  return (
-    pathname === "/" ||
-    pathname.startsWith("/tech") ||
-    pathname.startsWith("/personal")
-  );
+export type NavTab = { id: string; label: string };
+
+type TopBarProps = {
+  tabs?: readonly NavTab[];
+  activeTabId?: string;
+  onTabChange?: (id: string) => void;
+};
+
+const rowClass =
+  "flex items-center gap-5 overflow-x-auto md:gap-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+
+function itemClass(isActive: boolean) {
+  return `shrink-0 text-sm whitespace-nowrap transition-colors duration-[var(--duration-default)] ${
+    isActive ? "text-foreground" : "text-muted hover:text-foreground"
+  }`;
 }
 
-export function TopBar() {
+export function TopBar({ tabs = [], activeTabId, onTabChange }: TopBarProps) {
   const pathname = usePathname();
-  const onWork = isSectionPath(pathname);
+  const showTabs = Boolean(tabs.length > 0 && onTabChange);
 
   return (
-    <header className="chrome-glass topbar-glass flex h-14 shrink-0 items-center">
-      {onWork && (
-        <div className="hidden w-44 shrink-0 md:block lg:w-48" aria-hidden />
-      )}
-
-      <nav
-        className={
-          onWork
-            ? "min-w-0 px-1.5 lg:px-2"
-            : "min-w-0 px-5 md:px-8 lg:px-10"
-        }
-      >
-        <ul className="flex items-center gap-0.5">
+    <header className="shrink-0 bg-background px-4 py-3 max-[380px]:px-3 md:px-8 lg:px-10">
+      <div className={rowClass}>
+        <nav className="flex items-center gap-5 md:gap-6" aria-label="Site">
           {SECTIONS.map((section) => {
             const isActive =
               section.href === "/"
@@ -42,45 +42,54 @@ export function TopBar() {
                 : pathname.startsWith(section.href);
 
             return (
-              <li key={section.id}>
-                <Link
-                  href={section.href}
-                  className={`top-tab block w-20 whitespace-nowrap rounded-lg px-1.5 py-2.5 text-center text-sm leading-tight transition-colors duration-[var(--duration-default)] ${
-                    isActive
-                      ? "rail-tab-active"
-                      : "text-muted hover:bg-white/[0.04] hover:text-foreground"
-                  }`}
-                >
-                  {section.label}
-                </Link>
-              </li>
+              <Link
+                key={section.id}
+                href={section.href}
+                aria-current={isActive ? "page" : undefined}
+                className={itemClass(isActive)}
+              >
+                {section.label}
+              </Link>
             );
           })}
-        </ul>
-      </nav>
-
-      <nav className="ml-auto px-5 md:px-8 lg:px-10">
-        <ul className="flex items-center gap-6 md:gap-8">
-          {links.map((link) => {
+          {pageLinks.map((link) => {
             const isActive = pathname.startsWith(link.href);
 
             return (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={`text-sm transition-opacity duration-[var(--duration-default)] ${
-                    isActive
-                      ? "text-foreground"
-                      : "text-subtle hover:text-muted"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              </li>
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={itemClass(isActive)}
+              >
+                {link.label}
+              </Link>
             );
           })}
-        </ul>
-      </nav>
+        </nav>
+        <ThemeToggle />
+      </div>
+
+      {showTabs && (
+        <div className={`${rowClass} mt-2`} role="tablist" aria-label="Categories">
+          {tabs.map((tab) => {
+            const isActive = tab.id === activeTabId;
+
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => onTabChange?.(tab.id)}
+                className={itemClass(isActive)}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </header>
   );
 }

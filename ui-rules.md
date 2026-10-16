@@ -4,10 +4,10 @@ Design system for this portfolio. Black / near-black with quiet chrome so the wo
 
 **Not** a Florian Kiem clone — no bio blurb in the rail, no vertical project-name list, no white Contact pill.
 
-**Option C nav (current):**
-- Top: Studio (home) · About · Contact — site navigation only
-- Left: narrow filter rail — categories with projects only
-- Mobile: same filters as a horizontal strip under the top bar
+**Nav:**
+- Row 1 is the same on every page: Design · Tech · Personal · About · Contact · theme, even gaps, 13px
+- Row 2 is the section’s own list, same size and gap, left-aligned. It does not share columns with row 1
+- No rail, pills, or divider
 
 All tokens live in `src/app/globals.css` via Tailwind v4 `@theme`.
 
@@ -16,33 +16,35 @@ All tokens live in `src/app/globals.css` via Tailwind v4 `@theme`.
 | Token | Value | Usage |
 |-------|-------|-------|
 | `font-sans` | Inter (400, 500) | All text |
-| `text-xs` | 12px | Client / year meta, mobile filters |
-| `text-sm` | 14px | Top nav, rail filters, titles |
-| `text-[10px]` | 10px | Fine meta |
+| `text-xs` | 12px, regular | Caption, client, year |
+| `text-sm` | 13px, regular | Nav, category, body |
+| `text-name` | 14px, medium | Name only |
+| `text-title` | 30px, regular | Page title only (About, Contact, a project) |
 
-- Headings: `font-normal tracking-tight`
-- Inactive: `text-subtle`
-- Active: `text-foreground`
+- `font-medium` is the name only
+- Inactive nav and body: `text-muted`
+- Current nav item and page titles: `text-foreground`
+- Text links: `text-foreground`
 
 ## Colors
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `background` | `#050505` | Page |
-| `foreground` | `#F4F4F4` | Primary text |
-| `muted` | ~45% white | Secondary |
-| `subtle` | ~28% white | Inactive nav / filters |
-| `border` | ~8% white | Rail divider only |
-| `surface` | `#141414` | Loading placeholders |
+Same layout in both modes. `data-theme` on `html` swaps the field and the ink. The current item is full-contrast type, the same ink as a page title.
+
+| Token | Light | Dark | Usage |
+|-------|-------|------|-------|
+| `background` | `#f6f6f6` | `#0a0a0a` | Page |
+| `foreground` | `#111111` | `#f4f4f4` | Primary text, current item, links, page titles |
+| `muted` | `rgba(0,0,0,0.45)` | `rgba(244,244,244,0.45)` | Inactive nav, body, captions |
+| `subtle` | `rgba(0,0,0,0.28)` | `rgba(244,244,244,0.28)` | Quiet meta |
+| `border` | `rgba(0,0,0,0.08)` | `rgba(244,244,244,0.08)` | Hairlines |
+| `surface` | `#e8e8e8` | `#161616` | Loading placeholders |
 
 ## Layout
 
 | Element | Rule |
 |---------|------|
-| Structure | TopBar → (CategoryRail + work) |
-| Rail width | `144px` → `160px` — filters only, no bio |
-| Rail surface | Subtle black glass gradient + backdrop blur |
-| Top bar | Studio left · About / Contact right — same glass chrome as rail |
+| Structure | TopBar (two text rows) → work |
+| Top bar | Same flat background as the page — type only |
 | Work padding | `px-5 md:px-8 lg:px-10` |
 | Row spacing (logos-style) | `gap-10` → `gap-14` |
 
@@ -52,12 +54,11 @@ All tokens live in `src/app/globals.css` via Tailwind v4 `@theme`.
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| Image radius | `rounded-xl` (12px) | Logos mosaics, Visuals gallery tiles, skeleton placeholders |
+| Image radius | `rounded-[2px]` | Logos mosaics, Visuals gallery tiles, project images, skeleton placeholders |
 
-- Do **not** use `rounded-2xl` / `rounded-lg` on primary work images
-- Overflow clip on the same element as the radius (`overflow-hidden rounded-xl`)
-- Full bleed on black — no white letterboxing
-- Image hover: light scale (~1.03), same easing as motion tokens
+- Overflow clip on the same element as the radius (`overflow-hidden rounded-[2px]`)
+- Full bleed — no letterboxing
+- Image hover: scale 1.02. No shadow, no border on hover |
 
 ## Logos / row categories
 

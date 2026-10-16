@@ -34,14 +34,14 @@ export function ProjectRow({ project, priority = false }: ProjectRowProps) {
         className="mb-4 flex items-baseline justify-between gap-6"
         style={rowWidth > 0 ? { width: rowWidth } : undefined}
       >
-        <p className="min-w-0 truncate text-sm text-foreground">{project.client}</p>
-        <p className="min-w-0 truncate text-right text-xs text-subtle">
+        <p className="min-w-0 truncate text-xs text-muted">{project.client}</p>
+        <p className="min-w-0 truncate text-right text-xs text-muted">
           {project.title} · {project.year}
         </p>
       </div>
 
       {images.length === 0 ? (
-        <div className="flex h-[200px] w-full items-center justify-center rounded-xl border border-dashed border-border md:h-[260px]">
+        <div className="flex h-[200px] w-full items-center justify-center rounded-[2px] border border-dashed border-border md:h-[260px]">
           <span className="text-xs text-subtle">No images yet</span>
         </div>
       ) : (

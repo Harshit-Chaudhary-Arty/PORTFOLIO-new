@@ -17,7 +17,7 @@ export function Nav() {
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6 md:px-12 lg:px-16">
         <Link
           href="/"
-          className="text-sm font-medium tracking-tight text-foreground transition-colors hover:text-accent"
+          className="text-name font-medium tracking-tight text-foreground"
         >
           Portfolio
         </Link>
@@ -34,7 +34,7 @@ export function Nav() {
                   href={link.href}
                   className={`text-sm transition-colors duration-[var(--duration-default)] ${
                     isActive
-                      ? "font-medium text-foreground"
+                      ? "text-foreground"
                       : "text-muted hover:text-foreground"
                   }`}
                 >
