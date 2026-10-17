@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import type { ApparelImage } from "@/lib/apparel-image";
 
 const COLUMN_OPTIONS = [5, 6, 7] as const;
-const DEFAULT_COLUMNS = 6;
-const STORAGE_KEY = "apparels-column-count-v3";
+const DEFAULT_COLUMNS = 7;
+const STORAGE_KEY = "apparels-column-count-v4";
 
 type ApparelGalleryProps = {
   images: ApparelImage[];
