@@ -2,15 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { CSSProperties } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { SECTIONS } from "@/lib/sections";
+import { isSectionActive, SECTIONS } from "@/lib/sections";
 
-const pageLinks = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
-
-export type NavTab = { id: string; label: string };
+export type NavTab = { id: string; label: string; href?: string };
 
 type TopBarProps = {
   tabs?: readonly NavTab[];
@@ -18,80 +14,161 @@ type TopBarProps = {
   onTabChange?: (id: string) => void;
 };
 
-const rowClass =
-  "flex items-center gap-5 overflow-x-auto md:gap-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
-
 function itemClass(isActive: boolean) {
-  return `shrink-0 text-sm whitespace-nowrap transition-colors duration-[var(--duration-default)] ${
+  return `text-sm whitespace-nowrap transition-colors duration-[var(--duration-default)] ${
     isActive ? "text-foreground" : "text-muted hover:text-foreground"
   }`;
 }
 
 export function TopBar({ tabs = [], activeTabId, onTabChange }: TopBarProps) {
   const pathname = usePathname();
-  const showTabs = Boolean(tabs.length > 0 && onTabChange);
+  const showTabs = tabs.length > 0;
+
+  function renderTab(tab: NavTab) {
+    const isActive = tab.id === activeTabId;
+
+    if (tab.href) {
+      return (
+        <Link
+          key={tab.id}
+          href={tab.href}
+          aria-current={isActive ? "page" : undefined}
+          className={`text-left ${itemClass(isActive)}`}
+        >
+          {tab.label}
+        </Link>
+      );
+    }
+
+    return (
+      <button
+        key={tab.id}
+        type="button"
+        role="tab"
+        aria-selected={isActive}
+        onClick={() => onTabChange?.(tab.id)}
+        className={`text-left ${itemClass(isActive)}`}
+      >
+        {tab.label}
+      </button>
+    );
+  }
 
   return (
-    <header className="shrink-0 bg-background px-12 py-3 md:px-24 lg:px-40">
-      <div className={`${rowClass} w-full`}>
-        <nav className="flex items-center gap-5 md:gap-6" aria-label="Site">
-          {SECTIONS.map((section) => {
-            const isActive =
-              section.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(section.href);
+    <>
+      {/* Mobile: compact horizontal bars */}
+      <header className="shrink-0 border-b border-border bg-background md:hidden">
+        <div className="flex items-center gap-5 overflow-x-auto px-5 py-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <nav className="flex items-center gap-5" aria-label="Site">
+            {SECTIONS.map((section) => {
+              const active = isSectionActive(section, pathname);
 
-            return (
-              <Link
-                key={section.id}
-                href={section.href}
-                aria-current={isActive ? "page" : undefined}
-                className={itemClass(isActive)}
-              >
-                {section.label}
-              </Link>
-            );
-          })}
-          {pageLinks.map((link) => {
-            const isActive = pathname.startsWith(link.href);
-
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? "page" : undefined}
-                className={itemClass(isActive)}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="ml-auto shrink-0">
-          <ThemeToggle />
+              return (
+                <Link
+                  key={section.id}
+                  href={section.href}
+                  aria-current={active ? "page" : undefined}
+                  className={itemClass(active)}
+                >
+                  {section.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <div className="ml-auto shrink-0">
+            <ThemeToggle />
+          </div>
         </div>
-      </div>
 
-      {showTabs && (
-        <div className={`${rowClass} mt-2`} role="tablist" aria-label="Categories">
-          {tabs.map((tab) => {
-            const isActive = tab.id === activeTabId;
+        {showTabs && (
+          <div
+            className="flex items-center gap-5 overflow-x-auto border-t border-border px-5 py-2.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            role="tablist"
+            aria-label="Categories"
+          >
+            {tabs.map((tab) => {
+              const isActive = tab.id === activeTabId;
 
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => onTabChange?.(tab.id)}
-                className={itemClass(isActive)}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+              if (tab.href) {
+                return (
+                  <Link
+                    key={tab.id}
+                    href={tab.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={itemClass(isActive)}
+                  >
+                    {tab.label}
+                  </Link>
+                );
+              }
+
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => onTabChange?.(tab.id)}
+                  className={itemClass(isActive)}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </header>
+
+      {/* Desktop: dual vertical sidebars on a fixed grid */}
+      <aside
+        className={`hidden h-full shrink-0 md:grid ${
+          showTabs
+            ? "grid-cols-[var(--nav-primary)_var(--nav-secondary)]"
+            : "grid-cols-[var(--nav-primary)]"
+        }`}
+        style={
+          {
+            "--nav-primary": "10rem",
+            "--nav-secondary": "10rem",
+          } as CSSProperties
+        }
+        aria-label="Navigation"
+      >
+        <div className="flex h-full flex-col pb-6 pl-6 pr-4 pt-[var(--shell-pad-top)] lg:pl-8">
+          <nav className="flex flex-col gap-2.5" aria-label="Site">
+            {SECTIONS.map((section) => {
+              const active = isSectionActive(section, pathname);
+
+              return (
+                <Link
+                  key={section.id}
+                  href={section.href}
+                  aria-current={active ? "page" : undefined}
+                  className={itemClass(active)}
+                >
+                  {section.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="mt-auto pt-8">
+            <ThemeToggle />
+          </div>
         </div>
-      )}
-    </header>
+
+        {showTabs ? (
+          <div className="flex h-full flex-col pb-6 pr-4 pl-2 pt-[var(--shell-pad-top)]">
+            <div
+              className="flex flex-col gap-2.5 overflow-y-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              role="tablist"
+              aria-label="Categories"
+            >
+              {tabs.map(renderTab)}
+            </div>
+          </div>
+        ) : null}
+      </aside>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import { CATEGORIES, type CategoryId } from "@/lib/categories";
+import { listAdCampaigns } from "@/lib/ads";
 import { listApparelImages } from "@/lib/apparels";
 import { getProjectsByCategory } from "@/lib/projects";
 import { WorkPage } from "@/components/WorkPage";
@@ -18,6 +19,7 @@ export default function HomePage() {
       section="design"
       projectsByCategory={projectsByCategory}
       apparelImages={listApparelImages()}
+      adCampaigns={listAdCampaigns()}
     />
   );
 }

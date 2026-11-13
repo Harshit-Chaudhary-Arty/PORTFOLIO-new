@@ -3,11 +3,13 @@
 import Lenis from "lenis";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { ProjectRow } from "@/components/ProjectRow";
+import { AdsGallery } from "@/components/AdsGallery";
 import { ApparelGallery } from "@/components/ApparelGallery";
+import { ProjectRow } from "@/components/ProjectRow";
 import { VisualsGallery } from "@/components/VisualsGallery";
 import type { ApparelImage } from "@/lib/apparel-image";
 import { ScrollTrigger } from "@/lib/gsap-setup";
+import type { AdCampaign } from "@/lib/schemas/ad-campaign";
 import type { Project } from "@/lib/schemas/project";
 
 type WorkCarouselProps = {
@@ -15,6 +17,7 @@ type WorkCarouselProps = {
   categoryId: string;
   categoryLabel: string;
   apparelImages?: ApparelImage[];
+  adCampaigns?: AdCampaign[];
 };
 
 export function WorkCarousel({
@@ -22,6 +25,7 @@ export function WorkCarousel({
   categoryId,
   categoryLabel,
   apparelImages = [],
+  adCampaigns = [],
 }: WorkCarouselProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -89,10 +93,11 @@ export function WorkCarousel({
     lenisRef.current?.resize();
     lenisRef.current?.scrollTo(0, { immediate: true });
     requestAnimationFrame(() => ScrollTrigger.refresh());
-  }, [categoryLabel, categoryId, projects.length]);
+  }, [categoryLabel, categoryId, projects.length, adCampaigns.length]);
 
   const isVisuals = categoryId === "visuals";
   const isApparels = categoryId === "apparels";
+  const isAds = categoryId === "ads";
 
   return (
     <div
@@ -102,10 +107,12 @@ export function WorkCarousel({
     >
       <div
         ref={contentRef}
-        className="px-12 pt-2 pb-16 md:px-24 md:pb-20 lg:px-40"
+        className="px-5 pt-[var(--shell-pad-top)] pb-16 md:px-8 md:pb-20 lg:px-10"
       >
         {isApparels ? (
           <ApparelGallery images={apparelImages} />
+        ) : isAds ? (
+          <AdsGallery campaigns={adCampaigns} />
         ) : projects.length === 0 ? (
           <div className="flex min-h-[40vh] items-center justify-center">
             <p className="text-sm text-muted">
@@ -122,8 +129,8 @@ export function WorkCarousel({
               transition={{ duration: 0.25 }}
               className={
                 isVisuals
-                  ? "w-full pt-6"
-                  : "flex w-full flex-col gap-10 pt-6 md:gap-12 lg:gap-14"
+                  ? "w-full"
+                  : "flex w-full flex-col gap-10 md:gap-12 lg:gap-14"
               }
             >
               {isVisuals ? (

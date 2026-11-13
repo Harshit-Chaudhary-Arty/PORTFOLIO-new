@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { TopBar } from "@/components/TopBar";
+import { AppShell } from "@/components/AppShell";
+import { HOME_TABS } from "@/lib/sections";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -8,9 +9,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <TopBar />
-      <main className="mx-auto w-full max-w-lg flex-1 px-6 py-16 md:px-10 md:py-24">
+    <AppShell tabs={HOME_TABS} activeTabId="contact">
+      <main className="mx-auto w-full max-w-lg px-5 pt-[var(--shell-pad-top)] pb-16 md:px-10">
         <h1 className="text-title font-normal tracking-tight text-foreground">
           Contact
         </h1>
@@ -25,10 +25,7 @@ export default function ContactPage() {
           method="POST"
         >
           <div>
-            <label
-              htmlFor="name"
-              className="block text-xs text-muted"
-            >
+            <label htmlFor="name" className="block text-xs text-muted">
               Name
             </label>
             <input
@@ -40,10 +37,7 @@ export default function ContactPage() {
             />
           </div>
           <div>
-            <label
-              htmlFor="email"
-              className="block text-xs text-muted"
-            >
+            <label htmlFor="email" className="block text-xs text-muted">
               Email
             </label>
             <input
@@ -55,10 +49,7 @@ export default function ContactPage() {
             />
           </div>
           <div>
-            <label
-              htmlFor="message"
-              className="block text-xs text-muted"
-            >
+            <label htmlFor="message" className="block text-xs text-muted">
               Message
             </label>
             <textarea
@@ -77,6 +68,6 @@ export default function ContactPage() {
           </button>
         </form>
       </main>
-    </div>
+    </AppShell>
   );
 }

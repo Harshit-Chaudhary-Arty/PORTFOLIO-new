@@ -11,7 +11,9 @@ export default function AdminPage() {
 
   const projects = listProjectsFromDisk().filter(
     (project) =>
-      project.category !== "visuals" && project.category !== "apparels",
+      project.category !== "visuals" &&
+      project.category !== "apparels" &&
+      project.category !== "ads",
   );
 
   return (
@@ -34,6 +36,12 @@ export default function AdminPage() {
               className="text-xs text-muted hover:text-foreground"
             >
               Edit apparels →
+            </Link>
+            <Link
+              href="/admin/ads"
+              className="text-xs text-muted hover:text-foreground"
+            >
+              Edit ads →
             </Link>
             <Link href="/" className="text-xs text-muted hover:text-foreground">
               View site →

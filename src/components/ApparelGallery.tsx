@@ -60,7 +60,7 @@ export function ApparelGallery({ images }: ApparelGalleryProps) {
   const count = isNarrow ? 2 : columns;
 
   return (
-    <div className="w-full pt-6">
+    <div className="w-full">
       <div className="mb-4 flex min-h-5 items-baseline justify-end">
         <div className="flex items-center gap-3" role="radiogroup" aria-label="Gallery columns">
           {COLUMN_OPTIONS.map((option) => (

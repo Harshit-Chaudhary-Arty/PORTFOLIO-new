@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AppShell } from "@/components/AppShell";
 import { ImageGallery } from "@/components/ImageGallery";
-import { TopBar } from "@/components/TopBar";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { getAllProjectSlugs, getProjectBySlug } from "@/lib/projects";
 
@@ -42,9 +42,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <TopBar />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 md:px-10 md:py-16">
+    <AppShell>
+      <main className="mx-auto w-full max-w-3xl px-5 py-12 md:px-10 md:py-16">
         <Link
           href="/"
           className="text-sm text-muted transition-colors hover:text-foreground"
@@ -93,6 +92,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
         )}
       </main>
-    </div>
+    </AppShell>
   );
 }

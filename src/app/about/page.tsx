@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TopBar } from "@/components/TopBar";
+import { AppShell } from "@/components/AppShell";
+import { HOME_TABS } from "@/lib/sections";
 
 export const metadata: Metadata = {
   title: "About",
@@ -9,9 +10,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <TopBar />
-      <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16 md:px-10 md:py-24">
+    <AppShell tabs={HOME_TABS} activeTabId="about">
+      <main className="mx-auto w-full max-w-2xl px-5 pt-[var(--shell-pad-top)] pb-16 md:px-10">
         <h1 className="text-title font-normal tracking-tight text-foreground">
           About
         </h1>
@@ -38,6 +38,6 @@ export default function AboutPage() {
           </p>
         </div>
       </main>
-    </div>
+    </AppShell>
   );
 }

@@ -4,10 +4,10 @@ import { projectSchema, type Project } from "@/lib/schemas/project";
 
 const PROJECTS_DIR = path.join(process.cwd(), "content", "projects");
 
-function readProjectFile(filePath: string): Project {
+function readProjectFile(filePath: string): Project | null {
   const raw = fs.readFileSync(filePath, "utf-8");
-  const parsed = JSON.parse(raw);
-  return projectSchema.parse(parsed);
+  const parsed = projectSchema.safeParse(JSON.parse(raw));
+  return parsed.success ? parsed.data : null;
 }
 
 export function getAllProjects(): Project[] {
@@ -20,7 +20,10 @@ export function getAllProjects(): Project[] {
     .filter((file) => file.endsWith(".json"));
 
   return files
-    .map((file) => readProjectFile(path.join(PROJECTS_DIR, file)))
+    .flatMap((file) => {
+      const project = readProjectFile(path.join(PROJECTS_DIR, file));
+      return project ? [project] : [];
+    })
     .sort((a, b) => a.order - b.order);
 }
 

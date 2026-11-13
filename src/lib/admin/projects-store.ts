@@ -10,9 +10,10 @@ function projectPath(slug: string): string {
   return path.join(PROJECTS_DIR, `${slug}.json`);
 }
 
-function readProjectFile(filePath: string): Project {
+function readProjectFile(filePath: string): Project | null {
   const raw = fs.readFileSync(filePath, "utf-8");
-  return projectSchema.parse(JSON.parse(raw));
+  const parsed = projectSchema.safeParse(JSON.parse(raw));
+  return parsed.success ? parsed.data : null;
 }
 
 export function listProjectsFromDisk(): Project[] {
@@ -24,7 +25,10 @@ export function listProjectsFromDisk(): Project[] {
   return fs
     .readdirSync(PROJECTS_DIR)
     .filter((file) => file.endsWith(".json"))
-    .map((file) => readProjectFile(path.join(PROJECTS_DIR, file)))
+    .flatMap((file) => {
+      const project = readProjectFile(path.join(PROJECTS_DIR, file));
+      return project ? [project] : [];
+    })
     .sort((a, b) => a.order - b.order);
 }
 

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { TopBar } from "@/components/TopBar";
+import { AppShell } from "@/components/AppShell";
 import { WorkCarousel } from "@/components/WorkCarousel";
 import type { ApparelImage } from "@/lib/apparel-image";
 import { isDevAdminEnabled } from "@/lib/admin/dev-only";
 import { CATEGORIES, type CategoryId } from "@/lib/categories";
+import type { AdCampaign } from "@/lib/schemas/ad-campaign";
 import type { Project } from "@/lib/schemas/project";
 import { tabsForSection, type SectionId } from "@/lib/sections";
 
@@ -14,29 +15,22 @@ type WorkPageProps = {
   section: SectionId;
   projectsByCategory: Record<CategoryId, Project[]>;
   apparelImages?: ApparelImage[];
+  adCampaigns?: AdCampaign[];
 };
-
-function firstAvailableCategory(
-  projectsByCategory: Record<CategoryId, Project[]>,
-): CategoryId {
-  for (const category of CATEGORIES) {
-    if (projectsByCategory[category.id]?.length) {
-      return category.id;
-    }
-  }
-  return CATEGORIES[0].id;
-}
 
 export function WorkPage({
   section,
   projectsByCategory,
   apparelImages = [],
+  adCampaigns = [],
 }: WorkPageProps) {
   const designTabs = useMemo(
     () =>
       CATEGORIES.filter(
         (category) =>
-          category.id === "apparels" || projectsByCategory[category.id]?.length,
+          category.id === "apparels" ||
+          category.id === "ads" ||
+          projectsByCategory[category.id]?.length,
       ).map(
         (category) => ({ id: category.id, label: category.label }),
       ),
@@ -64,31 +58,34 @@ export function WorkPage({
       ? "/admin/visuals"
       : activeCategory === "apparels"
         ? "/admin/apparels"
-        : "/admin";
+        : activeCategory === "ads"
+          ? "/admin/ads"
+          : "/admin";
   const editLabel =
     activeCategory === "visuals"
       ? "Edit visuals"
       : activeCategory === "apparels"
         ? "Edit apparels"
-        : "Edit projects";
+        : activeCategory === "ads"
+          ? "Edit ads"
+          : "Edit projects";
 
   return (
-    <div className="relative flex h-screen flex-col overflow-hidden bg-background">
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-        <TopBar
-          tabs={sectionTabs}
-          activeTabId={activeTab?.id ?? ""}
-          onTabChange={setActiveId}
+    <div className="relative">
+      <AppShell
+        fillViewport
+        tabs={sectionTabs}
+        activeTabId={activeTab?.id ?? ""}
+        onTabChange={setActiveId}
+      >
+        <WorkCarousel
+          projects={projects}
+          categoryId={activeTab?.id ?? section}
+          categoryLabel={categoryLabel}
+          apparelImages={apparelImages}
+          adCampaigns={adCampaigns}
         />
-        <div className="flex min-h-0 flex-1 flex-col">
-          <WorkCarousel
-            projects={projects}
-            categoryId={activeTab?.id ?? section}
-            categoryLabel={categoryLabel}
-            apparelImages={apparelImages}
-          />
-        </div>
-      </div>
+      </AppShell>
 
       {showAdmin && (
         <Link
