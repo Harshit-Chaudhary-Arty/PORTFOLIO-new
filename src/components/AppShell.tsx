@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BottomBar } from "@/components/BottomBar";
 import { TopBar, type NavTab } from "@/components/TopBar";
 
 type AppShellProps = {
@@ -21,26 +22,33 @@ export function AppShell({
 }: AppShellProps) {
   return (
     <div
-      className={`flex bg-background ${
-        fillViewport
-          ? "h-screen flex-col overflow-hidden md:flex-row"
-          : "min-h-screen flex-col md:h-screen md:flex-row md:overflow-hidden"
+      className={`flex flex-col bg-background ${
+        fillViewport ? "h-screen overflow-hidden" : "min-h-screen md:h-screen md:overflow-hidden"
       }`}
     >
-      <TopBar
-        tabs={tabs}
-        activeTabId={activeTabId}
-        onTabChange={onTabChange}
-      />
       <div
-        className={`min-h-0 min-w-0 flex-1 ${
+        className={`flex min-h-0 flex-1 ${
           fillViewport
-            ? "flex flex-col overflow-hidden"
-            : "md:overflow-y-auto"
-        } ${contentClassName}`}
+            ? "flex-col overflow-hidden md:flex-row"
+            : "flex-col md:flex-row md:overflow-hidden"
+        }`}
       >
-        {children}
+        <TopBar
+          tabs={tabs}
+          activeTabId={activeTabId}
+          onTabChange={onTabChange}
+        />
+        <div
+          className={`min-h-0 min-w-0 flex-1 ${
+            fillViewport
+              ? "flex flex-col overflow-hidden"
+              : "md:overflow-y-auto"
+          } ${contentClassName}`}
+        >
+          {children}
+        </div>
       </div>
+      <BottomBar />
     </div>
   );
 }

@@ -90,7 +90,7 @@ export function WorkPage({
       {showAdmin && (
         <Link
           href={editHref}
-          className="fixed bottom-4 right-4 z-50 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-muted transition-colors hover:border-foreground hover:text-foreground"
+          className="fixed bottom-14 right-4 z-50 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-muted transition-colors hover:border-foreground hover:text-foreground"
         >
           {editLabel}
         </Link>

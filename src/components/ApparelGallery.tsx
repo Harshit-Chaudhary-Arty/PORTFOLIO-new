@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { ApparelImage } from "@/lib/apparel-image";
 
 const COLUMN_OPTIONS = [5, 6, 7] as const;
 const DEFAULT_COLUMNS = 6;
 const STORAGE_KEY = "apparels-column-count-v5";
+const EAGER_COUNT = 6;
 
 type ApparelGalleryProps = {
   images: ApparelImage[];
@@ -58,6 +60,10 @@ export function ApparelGallery({ images }: ApparelGalleryProps) {
   }
 
   const count = isNarrow ? 2 : columns;
+  const sizes =
+    count <= 2
+      ? "(max-width: 768px) 50vw, 40vw"
+      : `(max-width: 768px) 50vw, ${Math.round(100 / count)}vw`;
 
   return (
     <div className="w-full">
@@ -84,23 +90,30 @@ export function ApparelGallery({ images }: ApparelGalleryProps) {
         className="grid w-full"
         style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
       >
-        {images.map((image, index) => (
-          <article
-            key={image.file}
-            className="relative z-0 min-w-0 hover:z-10 motion-safe:animate-[visuals-fade-up_0.55s_ease-out_both]"
-            style={{ animationDelay: `${Math.min(index, 12) * 70}ms` }}
-          >
-            <div className="tile-grow">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={image.src}
-                alt=""
-                className="block h-auto w-full min-w-0"
-                loading={index < count ? "eager" : "lazy"}
-              />
-            </div>
-          </article>
-        ))}
+        {images.map((image, index) => {
+          const priority = index < EAGER_COUNT;
+          return (
+            <article
+              key={image.file}
+              className="relative z-0 min-w-0 hover:z-10 motion-safe:animate-[visuals-fade-up_0.55s_ease-out_both]"
+              style={{ animationDelay: `${Math.min(index, 12) * 70}ms` }}
+            >
+              <div className="tile-grow overflow-hidden rounded-[2px]">
+                <Image
+                  src={image.src}
+                  alt=""
+                  width={800}
+                  height={800}
+                  quality={70}
+                  sizes={sizes}
+                  priority={priority}
+                  loading={priority ? "eager" : "lazy"}
+                  className="block h-auto w-full min-w-0"
+                />
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   );
