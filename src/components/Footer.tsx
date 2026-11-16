@@ -7,6 +7,12 @@ export function Footer() {
         <p>Freelance graphic design &amp; video</p>
         <div className="flex gap-4">
           <Link
+            href="/overview"
+            className="transition-colors hover:text-foreground"
+          >
+            Overview
+          </Link>
+          <Link
             href="/about"
             className="transition-colors hover:text-foreground"
           >

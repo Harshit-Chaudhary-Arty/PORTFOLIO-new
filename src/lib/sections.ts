@@ -1,9 +1,16 @@
 export const HOME_TABS = [
+  { id: "overview", label: "Overview", href: "/overview" },
   { id: "about", label: "About", href: "/about" },
   { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
 
 export const SECTIONS = [
+  {
+    id: "home",
+    label: "Home",
+    href: "/overview",
+    tabs: HOME_TABS,
+  },
   {
     id: "design",
     label: "Design",
@@ -18,12 +25,6 @@ export const SECTIONS = [
       { id: "projects", label: "Projects" },
       { id: "experiments", label: "Experiments" },
     ],
-  },
-  {
-    id: "home",
-    label: "Home",
-    href: "/about",
-    tabs: HOME_TABS,
   },
 ] as const;
 
@@ -47,6 +48,7 @@ export function isSectionActive(
 ) {
   if (section.id === "home") {
     return (
+      pathname.startsWith("/overview") ||
       pathname.startsWith("/about") ||
       pathname.startsWith("/contact") ||
       pathname.startsWith("/personal")

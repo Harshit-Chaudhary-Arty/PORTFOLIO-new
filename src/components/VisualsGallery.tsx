@@ -6,11 +6,11 @@ import { projectsToVisualTiles } from "@/lib/visuals-tiles";
 import type { Project } from "@/lib/schemas/project";
 
 const ROW_COUNT_OPTIONS = [4, 5, 6] as const;
-const DEFAULT_ROW_COUNT = 4;
+const DEFAULT_ROW_COUNT = 5;
 const MIN_ROW_COUNT = 4;
 const MAX_ROW_COUNT = 6;
-const ROW_COUNT_STORAGE_KEY = "visuals-column-count-v4";
-const EAGER_COUNT = 4;
+const ROW_COUNT_STORAGE_KEY = "visuals-column-count-v5";
+const EAGER_COUNT = 5;
 
 type VisualsGalleryProps = {
   projects: Project[];
