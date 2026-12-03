@@ -7,7 +7,7 @@ import { ImageGallery } from "@/components/ImageGallery";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { getAllProjectSlugs, getProjectBySlug } from "@/lib/projects";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;

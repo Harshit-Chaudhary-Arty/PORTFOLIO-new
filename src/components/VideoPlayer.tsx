@@ -1,5 +1,7 @@
 "use client";
 
+import { withBasePath } from "@/lib/base-path";
+
 type VideoPlayerProps = {
   src: string;
   poster?: string;
@@ -14,10 +16,10 @@ export function VideoPlayer({ src, poster, title }: VideoPlayerProps) {
         controls
         playsInline
         preload="metadata"
-        poster={poster}
+        poster={poster ? withBasePath(poster) : undefined}
         aria-label={`Video: ${title}`}
       >
-        <source src={src} type="video/mp4" />
+        <source src={withBasePath(src)} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
     </div>

@@ -4,8 +4,6 @@ import { listApparelImages } from "@/lib/apparels";
 import { getProjectsByCategory } from "@/lib/projects";
 import { WorkPage } from "@/components/WorkPage";
 
-export const dynamic = "force-dynamic";
-
 export default function HomePage() {
   const projectsByCategory = Object.fromEntries(
     CATEGORIES.map((category) => [
