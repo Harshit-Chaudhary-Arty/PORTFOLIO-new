@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getAspectRatio, useImageDimensions } from "@/hooks/useImageDimensions";
 import { buildNaturalRowLayout } from "@/lib/natural-grid-layout";
-import { gsap, ScrollTrigger } from "@/lib/gsap-setup";
+import { gsap } from "@/lib/gsap-setup";
 
 type ProjectImageMosaicProps = {
   images: string[];
@@ -13,6 +13,8 @@ type ProjectImageMosaicProps = {
   onImageClick: (index: number) => void;
   onRowWidth?: (width: number) => void;
 };
+
+const HIDDEN = { opacity: 0, y: 36 };
 
 export function ProjectImageMosaic({
   images,
@@ -23,6 +25,9 @@ export function ProjectImageMosaic({
 }: ProjectImageMosaicProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
+  // Survives tile re-layouts (e.g. window resize) so a row that already faded
+  // in doesn't hide and replay its animation every time the layout changes.
+  const revealedRef = useRef(false);
   const [containerWidth, setContainerWidth] = useState(0);
   const dimensions = useImageDimensions(images);
 
@@ -46,22 +51,29 @@ export function ProjectImageMosaic({
     if (!allMeasured || rowWidth <= 0) return;
     onRowWidth?.(rowWidth);
   }, [allMeasured, rowWidth, onRowWidth]);
+
   useEffect(() => {
     const node = containerRef.current;
     if (!node) return;
 
     const observer = new ResizeObserver((entries) => {
-      const width = entries[0]?.contentRect.width ?? 0;
-      setContainerWidth(width);
+      const width = Math.round(entries[0]?.contentRect.width ?? 0);
+      // Ignore sub-pixel jitter so the layout doesn't flip back and forth.
+      setContainerWidth((current) =>
+        Math.abs(current - width) < 2 ? current : width,
+      );
     });
 
     observer.observe(node);
-    setContainerWidth(node.getBoundingClientRect().width);
+    setContainerWidth(Math.round(node.getBoundingClientRect().width));
 
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
+  // Fade tiles in when the row scrolls into view. IntersectionObserver reports
+  // each row on its own, so rows never interfere with each other (unlike a
+  // global ScrollTrigger.refresh(), which re-fired every row's animation).
+  useLayoutEffect(() => {
     const row = rowRef.current;
     if (!row || !allMeasured || tiles.length === 0) return;
 
@@ -77,60 +89,60 @@ export function ProjectImageMosaic({
       return;
     }
 
+    // Already revealed earlier: just keep the new tiles visible, no replay.
+    if (revealedRef.current) {
+      gsap.set(tileNodes, { opacity: 1, y: 0 });
+    }
+
     const scroller =
-      document.querySelector<HTMLElement>("[data-lenis-work-scroll]") ??
-      undefined;
+      document.querySelector<HTMLElement>("[data-lenis-work-scroll]") ?? null;
+
+    let tween: gsap.core.Tween | null = null;
 
     const ctx = gsap.context(() => {
-      gsap.set(tileNodes, { opacity: 0, y: 36 });
+      if (!revealedRef.current) gsap.set(tileNodes, HIDDEN);
 
-      const tween = gsap.to(tileNodes, {
+      tween = gsap.to(tileNodes, {
         opacity: 1,
         y: 0,
         duration: 0.75,
         ease: "power2.out",
-        stagger: {
-          each: 0.1,
-          from: "start",
-        },
+        stagger: { each: 0.1, from: "start" },
         paused: true,
       });
-
-      const show = () => {
-        tween.play(0);
-      };
-
-      // Reset only when the row leaves through the bottom (scroll up).
-      // Do not reset when it exits the top — keeps the top row visible on the way back.
-      const hideOffscreenBottom = () => {
-        tween.pause(0);
-        gsap.set(tileNodes, { opacity: 0, y: 36 });
-      };
-
-      ScrollTrigger.create({
-        trigger: row,
-        scroller,
-        start: "top bottom",
-        end: "bottom top",
-        invalidateOnRefresh: true,
-        onEnter: show,
-        onEnterBack: () => {
-          // Only re-animate if it was reset after leaving the bottom
-          if (tween.progress() === 0) show();
-        },
-        onLeaveBack: hideOffscreenBottom,
-      });
-
-      // Already in / peeking into view on first load
-      const viewHeight = scroller?.clientHeight ?? window.innerHeight;
-      if (row.getBoundingClientRect().top < viewHeight) {
-        show();
-      }
     }, row);
 
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry || !tween) return;
 
-    return () => ctx.revert();
+        if (entry.isIntersecting) {
+          if (!revealedRef.current) {
+            revealedRef.current = true;
+            tween.play(0);
+          }
+          return;
+        }
+
+        // Re-arm only when the row leaves through the bottom (scrolling up),
+        // so it animates again on the way back down. Leaving through the top
+        // keeps it visible.
+        const bottom = entry.rootBounds?.bottom ?? window.innerHeight;
+        if (revealedRef.current && entry.boundingClientRect.top >= bottom) {
+          revealedRef.current = false;
+          tween.pause(0);
+          gsap.set(tileNodes, HIDDEN);
+        }
+      },
+      { root: scroller, threshold: 0 },
+    );
+    io.observe(row);
+
+    return () => {
+      io.disconnect();
+      ctx.revert();
+    };
   }, [allMeasured, tilesKey, tiles.length]);
 
   const isLastWithMore = (index: number) =>
@@ -139,7 +151,7 @@ export function ProjectImageMosaic({
   return (
     <div ref={containerRef} className="w-full">
       {!allMeasured || tiles.length === 0 ? (
-        <div className="flex h-[200px] w-full gap-1.5">
+        <div className="flex h-[220px] w-full gap-1.5">
           {images.slice(0, 4).map((src, index) => (
             <div
               key={src}
@@ -170,7 +182,7 @@ export function ProjectImageMosaic({
                 <div className="tile-grow absolute inset-0 overflow-hidden rounded-[2px]">
                   <Image
                     src={tile.src}
-                    alt={`${title} — ${index + 1}`}
+                    alt={`${title} - ${index + 1}`}
                     fill
                     className={`object-cover ${moreTile ? "opacity-45" : ""}`}
                     sizes={`${Math.round(tile.width)}px`}

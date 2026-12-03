@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  createContext,
+  createElement,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { withBasePath } from "@/lib/base-path";
 
 export type ImageDimensions = {
@@ -8,29 +16,57 @@ export type ImageDimensions = {
   height: number;
 };
 
+type DimensionMap = Record<string, ImageDimensions>;
+
+const EMPTY: DimensionMap = {};
+
+/**
+ * Image sizes measured on the server at build/request time. With these the
+ * browser never has to download an image just to learn its aspect ratio.
+ */
+const ImageDimensionsContext = createContext<DimensionMap>(EMPTY);
+
+export function ImageDimensionsProvider({
+  value,
+  children,
+}: {
+  value: DimensionMap;
+  children: ReactNode;
+}) {
+  return createElement(ImageDimensionsContext.Provider, { value }, children);
+}
+
 export function useImageDimensions(sources: string[]) {
-  const [dimensions, setDimensions] = useState<Record<string, ImageDimensions>>({});
+  const known = useContext(ImageDimensionsContext);
+  const [measured, setMeasured] = useState<DimensionMap>(EMPTY);
+  // Key by content so a new-but-equal array doesn't restart the measuring.
   const sourceKey = sources.join("|");
 
   useEffect(() => {
     let cancelled = false;
 
-    for (const src of sources) {
+    // Fallback: only measure in the browser what the server didn't know.
+    const pending = sourceKey
+      .split("|")
+      .filter((src) => src && !known[src]);
+
+    for (const src of pending) {
       const img = new window.Image();
       img.onload = () => {
         if (cancelled) return;
-        setDimensions((current) => {
-          if (current[src]) return current;
-          return {
-            ...current,
-            [src]: { width: img.naturalWidth, height: img.naturalHeight },
-          };
-        });
+        setMeasured((current) =>
+          current[src]
+            ? current
+            : {
+                ...current,
+                [src]: { width: img.naturalWidth, height: img.naturalHeight },
+              },
+        );
       };
       // A broken image shouldn't keep the whole row on its loading skeleton.
       img.onerror = () => {
         if (cancelled) return;
-        setDimensions((current) =>
+        setMeasured((current) =>
           current[src] ? current : { ...current, [src]: { width: 1, height: 1 } },
         );
       };
@@ -40,9 +76,9 @@ export function useImageDimensions(sources: string[]) {
     return () => {
       cancelled = true;
     };
-  }, [sourceKey, sources]);
+  }, [sourceKey, known]);
 
-  return dimensions;
+  return useMemo(() => ({ ...measured, ...known }), [measured, known]);
 }
 
 export function getAspectRatio(

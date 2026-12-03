@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { WorkCarousel } from "@/components/WorkCarousel";
+import {
+  ImageDimensionsProvider,
+  type ImageDimensions,
+} from "@/hooks/useImageDimensions";
 import type { ApparelImage } from "@/lib/apparel-image";
 import { isDevAdminEnabled } from "@/lib/admin/dev-only";
 import { CATEGORIES, type CategoryId } from "@/lib/categories";
@@ -16,6 +20,8 @@ type WorkPageProps = {
   projectsByCategory: Record<CategoryId, Project[]>;
   apparelImages?: ApparelImage[];
   adCampaigns?: AdCampaign[];
+  /** Server-measured image sizes (src -> width/height). */
+  imageDimensions?: Record<string, ImageDimensions>;
 };
 
 export function WorkPage({
@@ -23,6 +29,7 @@ export function WorkPage({
   projectsByCategory,
   apparelImages = [],
   adCampaigns = [],
+  imageDimensions = {},
 }: WorkPageProps) {
   const designTabs = useMemo(
     () =>
@@ -71,6 +78,7 @@ export function WorkPage({
           : "Edit projects";
 
   return (
+    <ImageDimensionsProvider value={imageDimensions}>
     <div className="relative">
       <AppShell
         fillViewport
@@ -96,5 +104,6 @@ export function WorkPage({
         </Link>
       )}
     </div>
+    </ImageDimensionsProvider>
   );
 }
