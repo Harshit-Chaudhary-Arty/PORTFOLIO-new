@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { projectSchema, type Project } from "@/lib/schemas/project";
 import { slugify } from "@/lib/admin/dev-only";
+import { convertToWebp, toWebpName } from "@/lib/admin/image-convert";
 
 const PROJECTS_DIR = path.join(process.cwd(), "content", "projects");
 const MEDIA_DIR = path.join(process.cwd(), "public", "media");
@@ -105,15 +106,15 @@ export function ensureMediaDir(slug: string): string {
   return dir;
 }
 
-export function saveUploadedImage(
+export async function saveUploadedImage(
   slug: string,
   fileName: string,
   buffer: Buffer,
-): string {
+): Promise<string> {
   const dir = ensureMediaDir(slug);
-  const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, "-");
+  const safeName = toWebpName(fileName).replace(/[^a-zA-Z0-9._-]/g, "-");
   const filePath = path.join(dir, safeName);
-  fs.writeFileSync(filePath, buffer);
+  fs.writeFileSync(filePath, await convertToWebp(buffer));
   return `/media/${slug}/${safeName}`;
 }
 
@@ -192,15 +193,15 @@ export function listVisualsFromDisk(): Project[] {
 }
 
 /** Create a visuals tile: one image + caption in a single write. */
-export function createVisualProject(input: {
+export async function createVisualProject(input: {
   caption: string;
   year: number;
   fileName: string;
   buffer: Buffer;
-}): Project {
+}): Promise<Project> {
   const caption = input.caption.trim() || "Untitled visual";
   const slug = createUniqueSlug(caption);
-  const cover = saveUploadedImage(slug, input.fileName, input.buffer);
+  const cover = await saveUploadedImage(slug, input.fileName, input.buffer);
 
   const project = projectSchema.parse({
     slug,

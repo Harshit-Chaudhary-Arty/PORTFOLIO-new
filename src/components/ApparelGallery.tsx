@@ -66,8 +66,8 @@ export function ApparelGallery({ images }: ApparelGalleryProps) {
       : `(max-width: 768px) 50vw, ${Math.round(100 / count)}vw`;
 
   return (
-    <div className="w-full">
-      <div className="mb-4 flex min-h-5 items-baseline justify-end">
+    <div className="relative w-full">
+      <div className="absolute right-0 top-[calc(var(--shell-pad-top)*-1)] z-20 flex h-[var(--shell-pad-top)] items-center">
         <div className="flex items-center gap-3" role="radiogroup" aria-label="Gallery columns">
           {COLUMN_OPTIONS.map((option) => (
             <button

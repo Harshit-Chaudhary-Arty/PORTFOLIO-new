@@ -66,7 +66,7 @@ export async function POST(request: Request) {
           : captionFromFileName(file.name) || sharedCaption || "Untitled visual";
 
       created.push(
-        createVisualProject({
+        await createVisualProject({
           caption,
           year,
           fileName: file.name,

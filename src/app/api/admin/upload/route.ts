@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    const publicPath = saveUploadedImage(slug, file.name, buffer);
+    const publicPath = await saveUploadedImage(slug, file.name, buffer);
 
     const gallery = project.gallery.includes(publicPath)
       ? project.gallery

@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import type { ApparelImage } from "@/lib/apparel-image";
+import { convertToWebp, toWebpName } from "@/lib/admin/image-convert";
 
 const MEDIA_DIR = path.join(process.cwd(), "public", "media", "apparels");
 const ORDER_PATH = path.join(process.cwd(), "content", "apparels-order.json");
@@ -60,7 +61,7 @@ function safeFileName(fileName: string) {
 }
 
 function uniqueFileName(fileName: string) {
-  const safe = safeFileName(fileName);
+  const safe = toWebpName(safeFileName(fileName));
   const ext = path.extname(safe);
   const stem = safe.slice(0, -ext.length);
   let candidate = safe;
@@ -72,10 +73,13 @@ function uniqueFileName(fileName: string) {
   return candidate;
 }
 
-export function addApparelImage(fileName: string, buffer: Buffer): ApparelImage {
+export async function addApparelImage(
+  fileName: string,
+  buffer: Buffer,
+): Promise<ApparelImage> {
   ensureStore();
   const file = uniqueFileName(fileName);
-  fs.writeFileSync(path.join(MEDIA_DIR, file), buffer);
+  fs.writeFileSync(path.join(MEDIA_DIR, file), await convertToWebp(buffer));
   writeOrder([...readOrder().filter((item) => item !== file), file]);
   return { file, src: `/media/apparels/${file}` };
 }

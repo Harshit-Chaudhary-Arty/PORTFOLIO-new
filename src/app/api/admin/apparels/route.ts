@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     const created = [];
     for (const file of files) {
       const buffer = Buffer.from(await file.arrayBuffer());
-      created.push(addApparelImage(file.name, buffer));
+      created.push(await addApparelImage(file.name, buffer));
     }
 
     return NextResponse.json({ images: created }, { status: 201 });

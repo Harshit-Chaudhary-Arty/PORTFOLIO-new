@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { slugify } from "@/lib/admin/dev-only";
+import { convertToWebp, toWebpName } from "@/lib/admin/image-convert";
 import {
   adCampaignSchema,
   type AdCampaign,
@@ -129,7 +130,7 @@ function safeImageName(fileName: string) {
 }
 
 function uniqueImageName(slug: string, fileName: string) {
-  const safe = safeImageName(fileName);
+  const safe = toWebpName(safeImageName(fileName));
   const dir = mediaDir(slug);
   fs.mkdirSync(dir, { recursive: true });
   const ext = path.extname(safe);
@@ -143,17 +144,20 @@ function uniqueImageName(slug: string, fileName: string) {
   return candidate;
 }
 
-export function addAdCampaignImages(
+export async function addAdCampaignImages(
   slug: string,
   files: { name: string; buffer: Buffer }[],
-): AdCampaign {
+): Promise<AdCampaign> {
   const campaign = getAdCampaign(slug);
   if (!campaign) throw new Error("Campaign not found");
 
   const added: string[] = [];
   for (const file of files) {
     const name = uniqueImageName(slug, file.name);
-    fs.writeFileSync(path.join(mediaDir(slug), name), file.buffer);
+    fs.writeFileSync(
+      path.join(mediaDir(slug), name),
+      await convertToWebp(file.buffer),
+    );
     added.push(`/media/ads/${slug}/${name}`);
   }
 
