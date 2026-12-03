@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# generated responsive images for the GitHub Pages build
+/public/_thumbs
+
 # vercel
 .vercel
 

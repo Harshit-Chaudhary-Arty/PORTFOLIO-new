@@ -33,6 +33,10 @@ jobs:
       - name: Remove local-only admin routes
         run: rm -rf src/app/api src/app/admin
 
+      # GitHub Pages can't resize images on the fly, so make smaller copies now.
+      - name: Generate responsive image sizes
+        run: node scripts/generate-thumbs.mjs
+
       - name: Build static site
         env:
           STATIC_EXPORT: "1"

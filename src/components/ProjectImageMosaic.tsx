@@ -10,6 +10,7 @@ import {
 } from "react";
 import { getAspectRatio, useImageDimensions } from "@/hooks/useImageDimensions";
 import { buildNaturalRowLayout } from "@/lib/natural-grid-layout";
+import { useRevealGateOpen } from "@/components/RevealGate";
 import { gsap } from "@/lib/gsap-setup";
 
 type ProjectImageMosaicProps = {
@@ -43,6 +44,7 @@ export function ProjectImageMosaic({
   // in doesn't hide and replay its animation every time the layout changes.
   const revealedRef = useRef(false);
   const [containerWidth, setContainerWidth] = useState(0);
+  const gateOpen = useRevealGateOpen();
   const [near, setNear] = useState(false);
   const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set());
   const dimensions = useImageDimensions(images);
@@ -161,7 +163,7 @@ export function ProjectImageMosaic({
 
     const tryReveal = () => {
       if (revealedRef.current || !tween) return;
-      if (inView && (imagesReady || timedOut)) {
+      if (gateOpen && inView && (imagesReady || timedOut)) {
         revealedRef.current = true;
         tween.play(0);
       }
@@ -209,7 +211,7 @@ export function ProjectImageMosaic({
       io.disconnect();
       ctx.revert();
     };
-  }, [allMeasured, tilesKey, tiles.length, imagesReady]);
+  }, [allMeasured, tilesKey, tiles.length, imagesReady, gateOpen]);
 
   const isLastWithMore = (index: number) =>
     hiddenCount > 0 && index === tiles.length - 1;

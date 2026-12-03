@@ -147,6 +147,24 @@ html.lenis body {
   }
 }
 
+/* First-load gate: content is mounted (so images download) but held back —
+   its CSS entrance animations stay paused at their first frame until the
+   first screen of images has loaded, then they play together. */
+[data-reveal-gate="closed"] *,
+[data-reveal-gate="closed"] *::before,
+[data-reveal-gate="closed"] *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes loader-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
