@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { getAspectRatio, useImageDimensions } from "@/hooks/useImageDimensions";
 import { buildNaturalRowLayout } from "@/lib/natural-grid-layout";
 import { gsap } from "@/lib/gsap-setup";
@@ -15,6 +21,14 @@ type ProjectImageMosaicProps = {
 };
 
 const HIDDEN = { opacity: 0, y: 36 };
+// Safety net: if an image never reports loaded, reveal the row anyway.
+const REVEAL_TIMEOUT_MS = 5000;
+// Start downloading a row's images this far before it scrolls into view.
+const PRELOAD_MARGIN = "1500px 0px";
+
+function getScroller() {
+  return document.querySelector<HTMLElement>("[data-lenis-work-scroll]");
+}
 
 export function ProjectImageMosaic({
   images,
@@ -29,7 +43,15 @@ export function ProjectImageMosaic({
   // in doesn't hide and replay its animation every time the layout changes.
   const revealedRef = useRef(false);
   const [containerWidth, setContainerWidth] = useState(0);
+  const [near, setNear] = useState(false);
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set());
   const dimensions = useImageDimensions(images);
+
+  const markLoaded = useCallback((src: string) => {
+    setLoaded((current) =>
+      current.has(src) ? current : new Set(current).add(src),
+    );
+  }, []);
 
   const aspects = Object.fromEntries(
     images.map((src) => [src, getAspectRatio(dimensions, src)]),
@@ -42,6 +64,11 @@ export function ProjectImageMosaic({
     containerWidth,
   );
   const tilesKey = tiles.map((tile) => tile.src).join("|");
+
+  // The row is only revealed once every visible tile's image has downloaded,
+  // so images never pop in one by one inside an already-visible row.
+  const imagesReady =
+    tiles.length > 0 && tiles.every((tile) => loaded.has(tile.src));
 
   const rowWidth =
     tiles.reduce((sum, tile) => sum + tile.width, 0) +
@@ -70,9 +97,29 @@ export function ProjectImageMosaic({
     return () => observer.disconnect();
   }, []);
 
-  // Fade tiles in when the row scrolls into view. IntersectionObserver reports
-  // each row on its own, so rows never interfere with each other (unlike a
-  // global ScrollTrigger.refresh(), which re-fired every row's animation).
+  // Begin downloading this row's images shortly before it is scrolled to.
+  useEffect(() => {
+    if (near) return;
+    const node = containerRef.current;
+    if (!node) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { root: getScroller(), rootMargin: PRELOAD_MARGIN, threshold: 0 },
+    );
+    io.observe(node);
+
+    return () => io.disconnect();
+  }, [near]);
+
+  // Fade tiles in once the row is on screen AND all its images are loaded.
+  // IntersectionObserver reports each row on its own, so rows never interfere
+  // with each other (unlike a global ScrollTrigger.refresh()).
   useLayoutEffect(() => {
     const row = rowRef.current;
     if (!row || !allMeasured || tiles.length === 0) return;
@@ -94,10 +141,10 @@ export function ProjectImageMosaic({
       gsap.set(tileNodes, { opacity: 1, y: 0 });
     }
 
-    const scroller =
-      document.querySelector<HTMLElement>("[data-lenis-work-scroll]") ?? null;
-
     let tween: gsap.core.Tween | null = null;
+    let inView = false;
+    let timedOut = false;
+    let timer: number | undefined;
 
     const ctx = gsap.context(() => {
       if (!revealedRef.current) gsap.set(tileNodes, HIDDEN);
@@ -112,18 +159,36 @@ export function ProjectImageMosaic({
       });
     }, row);
 
+    const tryReveal = () => {
+      if (revealedRef.current || !tween) return;
+      if (inView && (imagesReady || timedOut)) {
+        revealedRef.current = true;
+        tween.play(0);
+      }
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
         const entry = entries[entries.length - 1];
         if (!entry || !tween) return;
 
         if (entry.isIntersecting) {
-          if (!revealedRef.current) {
-            revealedRef.current = true;
-            tween.play(0);
+          inView = true;
+          // Safety net counts from the moment the row is actually on screen.
+          if (timer === undefined && !revealedRef.current) {
+            timer = window.setTimeout(() => {
+              timedOut = true;
+              tryReveal();
+            }, REVEAL_TIMEOUT_MS);
           }
+          tryReveal();
           return;
         }
+
+        inView = false;
+        window.clearTimeout(timer);
+        timer = undefined;
+        timedOut = false;
 
         // Re-arm only when the row leaves through the bottom (scrolling up),
         // so it animates again on the way back down. Leaving through the top
@@ -135,15 +200,16 @@ export function ProjectImageMosaic({
           gsap.set(tileNodes, HIDDEN);
         }
       },
-      { root: scroller, threshold: 0 },
+      { root: getScroller(), threshold: 0 },
     );
     io.observe(row);
 
     return () => {
+      window.clearTimeout(timer);
       io.disconnect();
       ctx.revert();
     };
-  }, [allMeasured, tilesKey, tiles.length]);
+  }, [allMeasured, tilesKey, tiles.length, imagesReady]);
 
   const isLastWithMore = (index: number) =>
     hiddenCount > 0 && index === tiles.length - 1;
@@ -186,7 +252,11 @@ export function ProjectImageMosaic({
                     fill
                     className={`object-cover ${moreTile ? "opacity-45" : ""}`}
                     sizes={`${Math.round(tile.width)}px`}
-                    priority={priority && index === 0}
+                    {...(priority && index === 0
+                      ? { priority: true }
+                      : { loading: near ? "eager" : "lazy" })}
+                    onLoad={() => markLoaded(tile.src)}
+                    onError={() => markLoaded(tile.src)}
                   />
                   {moreTile && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/50">
