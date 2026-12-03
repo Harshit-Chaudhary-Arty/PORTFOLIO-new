@@ -7,12 +7,12 @@
   "client": "Artyone",
   "description": "",
   "tags": [],
-  "cover": "/media/artyone-rebrand/NEW-LOGO-TEST3.png",
+  "cover": "/media/artyone-rebrand/NEW-LOGO-TEST3.webp",
   "gallery": [
-    "/media/artyone-rebrand/NEW-LOGO-TEST4.png",
-    "/media/artyone-rebrand/Campaign-1.png",
-    "/media/artyone-rebrand/Campaign-2.png",
-    "/media/artyone-rebrand/Campaign-3.png"
+    "/media/artyone-rebrand/NEW-LOGO-TEST4.webp",
+    "/media/artyone-rebrand/Campaign-1.webp",
+    "/media/artyone-rebrand/Campaign-2.webp",
+    "/media/artyone-rebrand/Campaign-3.webp"
   ],
   "featured": true,
   "order": 1

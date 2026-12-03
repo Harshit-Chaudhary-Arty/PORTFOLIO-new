@@ -11,11 +11,11 @@
     "Gym",
     "Fitness"
   ],
-  "cover": "/media/branding/JCF-c1.2.png",
+  "cover": "/media/branding/JCF-c1.2.webp",
   "gallery": [
-    "/media/branding/jcf-grid.png",
-    "/media/branding/JCF-POSTER.png",
-    "/media/branding/JCF-DRAFT-3.png"
+    "/media/branding/jcf-grid.webp",
+    "/media/branding/JCF-POSTER.webp",
+    "/media/branding/JCF-DRAFT-3.webp"
   ],
   "featured": true,
   "order": 9
