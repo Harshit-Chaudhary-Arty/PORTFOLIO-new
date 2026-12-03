@@ -95,7 +95,7 @@ export function ApparelGallery({ images }: ApparelGalleryProps) {
           return (
             <article
               key={image.file}
-              className="relative z-0 min-w-0 hover:z-10 motion-safe:animate-[visuals-fade-up_0.55s_ease-out_both]"
+              className="relative z-0 min-w-0 hover:z-10 motion-safe:animate-[visuals-fade-up_0.55s_ease-out_backwards]"
               style={{ animationDelay: `${Math.min(index, 12) * 70}ms` }}
             >
               <div className="tile-grow overflow-hidden rounded-[2px]">

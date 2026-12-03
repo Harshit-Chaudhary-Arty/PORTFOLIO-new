@@ -18,6 +18,10 @@
   --duration-slow: 400ms;
   --ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);
 
+  /* Image reveal blur (blur-to-sharp as images load in). 0px = no blur.
+     One setting for Logos, Ads, Visuals and Apparels. */
+  --reveal-blur: 6px;
+
   /* Shared top inset — same edge for nav and content on every page */
   --shell-pad-top: 1.5rem;
 }
@@ -140,10 +144,12 @@ html.lenis body {
   from {
     opacity: 0;
     transform: translateY(20px);
+    filter: blur(var(--reveal-blur));
   }
   to {
     opacity: 1;
     transform: translateY(0);
+    filter: none;
   }
 }
 

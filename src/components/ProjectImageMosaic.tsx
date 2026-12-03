@@ -21,7 +21,14 @@ type ProjectImageMosaicProps = {
   onRowWidth?: (width: number) => void;
 };
 
-const HIDDEN = { opacity: 0, y: 36 };
+/** Row-reveal starting state. Blur strength comes from --reveal-blur in globals.css. */
+function getHiddenState() {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(
+    "--reveal-blur",
+  );
+  const blur = Math.max(0, parseFloat(raw) || 0);
+  return { opacity: 0, y: 36, filter: `blur(${blur}px)` };
+}
 // Safety net: if an image never reports loaded, reveal the row anyway.
 const REVEAL_TIMEOUT_MS = 5000;
 // Start downloading a row's images this far before it scrolls into view.
@@ -143,17 +150,21 @@ export function ProjectImageMosaic({
       gsap.set(tileNodes, { opacity: 1, y: 0 });
     }
 
+    const hidden = getHiddenState();
     let tween: gsap.core.Tween | null = null;
     let inView = false;
     let timedOut = false;
     let timer: number | undefined;
 
     const ctx = gsap.context(() => {
-      if (!revealedRef.current) gsap.set(tileNodes, HIDDEN);
+      if (!revealedRef.current) gsap.set(tileNodes, hidden);
 
       tween = gsap.to(tileNodes, {
         opacity: 1,
         y: 0,
+        filter: "blur(0px)",
+        // Drop the filter once settled so tiles aren't left on a blur layer.
+        clearProps: "filter",
         duration: 0.75,
         ease: "power2.out",
         stagger: { each: 0.1, from: "start" },
@@ -199,7 +210,7 @@ export function ProjectImageMosaic({
         if (revealedRef.current && entry.boundingClientRect.top >= bottom) {
           revealedRef.current = false;
           tween.pause(0);
-          gsap.set(tileNodes, HIDDEN);
+          gsap.set(tileNodes, hidden);
         }
       },
       { root: getScroller(), threshold: 0 },

@@ -91,7 +91,7 @@ function VisualTileCard({
 
   return (
     <article
-      className="relative z-0 mb-4 break-inside-avoid hover:z-10 motion-safe:animate-[visuals-fade-up_0.55s_ease-out_both] md:mb-5"
+      className="relative z-0 mb-4 break-inside-avoid hover:z-10 motion-safe:animate-[visuals-fade-up_0.55s_ease-out_backwards] md:mb-5"
       style={{ animationDelay: `${delayMs}ms` }}
     >
       <div className="tile-grow peer overflow-hidden rounded-[2px]">
