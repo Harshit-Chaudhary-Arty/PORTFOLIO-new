@@ -12,6 +12,7 @@ import type { ApparelImage } from "@/lib/apparel-image";
 import { ScrollTrigger } from "@/lib/gsap-setup";
 import type { AdCampaign } from "@/lib/schemas/ad-campaign";
 import type { Project } from "@/lib/schemas/project";
+import { startLoader, useStartLoaderDone } from "@/lib/start-loader-store";
 
 /** Tabs whose first screen has loaded this session; they reopen instantly. */
 const readyCategories = new Set<string>();
@@ -105,7 +106,18 @@ export function WorkCarousel({
   // until the first screen of images has loaded, showing a minimal loader.
   // Tabs that were already loaded once in this session open instantly.
   const [readyId, setReadyId] = useState<string | null>(null);
-  const gateOpen = readyId === categoryId || readyCategories.has(categoryId);
+  const startDone = useStartLoaderDone();
+  const loaded = readyId === categoryId || readyCategories.has(categoryId);
+  // Content is revealed only after the images are in AND the start loader left.
+  const gateOpen = loaded && startDone;
+
+  useEffect(() => {
+    startLoader.registerGate();
+  }, []);
+
+  useEffect(() => {
+    if (loaded) startLoader.markContentReady();
+  }, [loaded]);
 
   useEffect(() => {
     if (readyCategories.has(categoryId)) return;
@@ -159,7 +171,7 @@ export function WorkCarousel({
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
-    {!gateOpen && <GateLoader />}
+    {startDone && !loaded && <GateLoader />}
     <div
       ref={wrapperRef}
       data-lenis-work-scroll

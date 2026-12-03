@@ -156,6 +156,29 @@ html.lenis body {
   animation-play-state: paused !important;
 }
 
+/* Start loader: roll through the greetings (one 25% step each, held 20%). */
+@keyframes greeting-cycle {
+  0%,
+  20% {
+    transform: translateY(0);
+  }
+  25%,
+  45% {
+    transform: translateY(-25%);
+  }
+  50%,
+  70% {
+    transform: translateY(-50%);
+  }
+  75%,
+  95% {
+    transform: translateY(-75%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
 @keyframes loader-in {
   from {
     opacity: 0;

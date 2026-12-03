@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { DevAdminLink } from "@/components/DevAdminLink";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { StartLoader } from "@/components/StartLoader";
 import { ThemeSync } from "@/components/ThemeToggle";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
@@ -26,8 +27,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${inter.variable} min-h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <noscript>
+          <style>{"#start-loader{display:none}"}</style>
+        </noscript>
       </head>
       <body className="min-h-full antialiased" suppressHydrationWarning>
+        <StartLoader />
         <ThemeSync />
         <SmoothScroll>
           {children}
