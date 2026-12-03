@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { withBasePath } from "@/lib/base-path";
 
 export type ImageDimensions = {
   width: number;
@@ -26,7 +27,14 @@ export function useImageDimensions(sources: string[]) {
           };
         });
       };
-      img.src = src;
+      // A broken image shouldn't keep the whole row on its loading skeleton.
+      img.onerror = () => {
+        if (cancelled) return;
+        setDimensions((current) =>
+          current[src] ? current : { ...current, [src]: { width: 1, height: 1 } },
+        );
+      };
+      img.src = withBasePath(src);
     }
 
     return () => {
