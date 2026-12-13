@@ -43,6 +43,12 @@ export default function AdminPage() {
             >
               Edit ads →
             </Link>
+            <Link
+              href="/admin/tech-stack"
+              className="text-xs text-muted hover:text-foreground"
+            >
+              Edit tech stack →
+            </Link>
             <Link href="/" className="text-xs text-muted hover:text-foreground">
               View site →
             </Link>

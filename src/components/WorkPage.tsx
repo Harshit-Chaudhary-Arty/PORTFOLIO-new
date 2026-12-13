@@ -13,6 +13,7 @@ import { isDevAdminEnabled } from "@/lib/admin/dev-only";
 import { CATEGORIES, type CategoryId } from "@/lib/categories";
 import type { AdCampaign } from "@/lib/schemas/ad-campaign";
 import type { Project } from "@/lib/schemas/project";
+import type { TechStackItem } from "@/lib/schemas/tech-stack";
 import { tabsForSection, type SectionId } from "@/lib/sections";
 
 type WorkPageProps = {
@@ -20,6 +21,7 @@ type WorkPageProps = {
   projectsByCategory: Record<CategoryId, Project[]>;
   apparelImages?: ApparelImage[];
   adCampaigns?: AdCampaign[];
+  techStackItems?: TechStackItem[];
   /** Server-measured image sizes (src -> width/height). */
   imageDimensions?: Record<string, ImageDimensions>;
 };
@@ -29,6 +31,7 @@ export function WorkPage({
   projectsByCategory,
   apparelImages = [],
   adCampaigns = [],
+  techStackItems = [],
   imageDimensions = {},
 }: WorkPageProps) {
   const designTabs = useMemo(
@@ -59,17 +62,21 @@ export function WorkPage({
   const projects =
     section === "design" ? (projectsByCategory[activeCategory] ?? []) : [];
 
-  const showAdmin = isDevAdminEnabled() && section === "design";
-  const editHref =
-    activeCategory === "visuals"
+  const isTechStackTab = section === "tech" && activeTab?.id === "tech-stack";
+  const showAdmin =
+    isDevAdminEnabled() && (section === "design" || isTechStackTab);
+  const editHref = isTechStackTab
+    ? "/admin/tech-stack"
+    : activeCategory === "visuals"
       ? "/admin/visuals"
       : activeCategory === "apparels"
         ? "/admin/apparels"
         : activeCategory === "ads"
           ? "/admin/ads"
           : "/admin";
-  const editLabel =
-    activeCategory === "visuals"
+  const editLabel = isTechStackTab
+    ? "Edit tech stack"
+    : activeCategory === "visuals"
       ? "Edit visuals"
       : activeCategory === "apparels"
         ? "Edit apparels"
@@ -92,6 +99,7 @@ export function WorkPage({
           categoryLabel={categoryLabel}
           apparelImages={apparelImages}
           adCampaigns={adCampaigns}
+          techStackItems={techStackItems}
         />
       </AppShell>
 

@@ -1,0 +1,7 @@
+{
+  "slug": "docker-swarm",
+  "title": "Docker Swarm",
+  "subtitle": "Worked in Swarm deployment",
+  "image": "/media/tech-stack/docker-swarm/2Docker-Swarm-Network-Diagram.webp",
+  "order": 1
+}

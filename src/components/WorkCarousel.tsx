@@ -7,11 +7,13 @@ import { AdsGallery } from "@/components/AdsGallery";
 import { ApparelGallery } from "@/components/ApparelGallery";
 import { ProjectRow } from "@/components/ProjectRow";
 import { GateLoader, RevealGateContext } from "@/components/RevealGate";
+import { TechStackGallery } from "@/components/TechStackGallery";
 import { VisualsGallery } from "@/components/VisualsGallery";
 import type { ApparelImage } from "@/lib/apparel-image";
 import { ScrollTrigger } from "@/lib/gsap-setup";
 import type { AdCampaign } from "@/lib/schemas/ad-campaign";
 import type { Project } from "@/lib/schemas/project";
+import type { TechStackItem } from "@/lib/schemas/tech-stack";
 import { startLoader, useStartLoaderDone } from "@/lib/start-loader-store";
 
 /** Tabs whose first screen has loaded this session; they reopen instantly. */
@@ -25,6 +27,7 @@ type WorkCarouselProps = {
   categoryLabel: string;
   apparelImages?: ApparelImage[];
   adCampaigns?: AdCampaign[];
+  techStackItems?: TechStackItem[];
 };
 
 export function WorkCarousel({
@@ -33,6 +36,7 @@ export function WorkCarousel({
   categoryLabel,
   apparelImages = [],
   adCampaigns = [],
+  techStackItems = [],
 }: WorkCarouselProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -100,7 +104,13 @@ export function WorkCarousel({
     lenisRef.current?.resize();
     lenisRef.current?.scrollTo(0, { immediate: true });
     requestAnimationFrame(() => ScrollTrigger.refresh());
-  }, [categoryLabel, categoryId, projects.length, adCampaigns.length]);
+  }, [
+    categoryLabel,
+    categoryId,
+    projects.length,
+    adCampaigns.length,
+    techStackItems.length,
+  ]);
 
   // First-load gate: hold the tab's content (and its entrance animations)
   // until the first screen of images has loaded, showing a minimal loader.
@@ -168,6 +178,7 @@ export function WorkCarousel({
   const isVisuals = categoryId === "visuals";
   const isApparels = categoryId === "apparels";
   const isAds = categoryId === "ads";
+  const isTechStack = categoryId === "tech-stack";
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
@@ -192,6 +203,10 @@ export function WorkCarousel({
         ) : isAds ? (
           <div data-cat={categoryId}>
             <AdsGallery campaigns={adCampaigns} />
+          </div>
+        ) : isTechStack ? (
+          <div data-cat={categoryId}>
+            <TechStackGallery items={techStackItems} />
           </div>
         ) : projects.length === 0 ? (
           <div
