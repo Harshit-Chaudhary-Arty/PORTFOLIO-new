@@ -1,0 +1,8 @@
+{
+  "slug": "docker-swarm",
+  "title": "Docker swarm",
+  "description": "A short note under the image, wrapping onto a second line so the caption matches the card.",
+  "image": "/media/tech/docker-swarm/Monochrome-Manager-Worker-Network-Constellation.webp",
+  "tab": "tech-stack",
+  "order": 1
+}

@@ -13,7 +13,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
   const pathname = usePathname();
   // Admin (and other document-scroll pages) need native overflow — root Lenis
   // + height:100% locks the viewport and blocks scrolling long forms.
-  const useLenis = pathname === "/";
+  const useLenis = pathname === "/design" || pathname === "/design/";
 
   if (!useLenis) {
     return <>{children}</>;

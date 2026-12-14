@@ -14,7 +14,7 @@ export const SECTIONS = [
   {
     id: "design",
     label: "Design",
-    href: "/",
+    href: "/design",
   },
   {
     id: "tech",
@@ -48,12 +48,19 @@ export function isSectionActive(
 ) {
   if (section.id === "home") {
     return (
+      pathname === "/" ||
       pathname.startsWith("/overview") ||
       pathname.startsWith("/about") ||
       pathname.startsWith("/contact") ||
       pathname.startsWith("/personal")
     );
   }
-  if (section.href === "/") return pathname === "/";
+  if (section.id === "design") {
+    return (
+      pathname === "/design" ||
+      pathname.startsWith("/design/") ||
+      pathname.startsWith("/work")
+    );
+  }
   return pathname.startsWith(section.href);
 }

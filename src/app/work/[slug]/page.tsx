@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <AppShell>
       <main className="mx-auto w-full max-w-3xl px-5 py-12 md:px-10 md:py-16">
         <Link
-          href="/"
+          href="/design"
           className="text-sm text-muted transition-colors hover:text-foreground"
         >
           ← Back

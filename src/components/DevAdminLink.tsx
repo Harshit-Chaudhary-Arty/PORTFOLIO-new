@@ -9,8 +9,8 @@ export function DevAdminLink() {
 
   if (!isDevAdminEnabled()) return null;
 
-  // Home work page owns its category-specific button
-  if (pathname === "/") return null;
+  // Design work page owns its category-specific button
+  if (pathname === "/design" || pathname === "/design/") return null;
 
   return (
     <Link

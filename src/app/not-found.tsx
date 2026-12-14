@@ -12,7 +12,7 @@ export default function NotFound() {
           The page you&apos;re looking for doesn&apos;t exist.
         </p>
         <Link
-          href="/"
+          href="/design"
           className="mt-8 text-sm text-foreground underline underline-offset-4 transition-opacity hover:opacity-70"
         >
           Back to work
