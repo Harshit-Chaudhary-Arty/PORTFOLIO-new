@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/design", label: "Work" },
-  { href: "/overview", label: "Overview" },
+  { href: "/", label: "Overview" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -25,9 +25,11 @@ export function Nav() {
         <ul className="flex items-center gap-6">
           {links.map((link) => {
             const isActive =
-              link.href === "/design"
-                ? pathname === "/design" || pathname.startsWith("/design/")
-                : pathname.startsWith(link.href);
+              link.href === "/"
+                ? pathname === "/" || pathname.startsWith("/overview")
+                : link.href === "/design"
+                  ? pathname === "/design" || pathname.startsWith("/design/")
+                  : pathname.startsWith(link.href);
 
             return (
               <li key={link.href}>

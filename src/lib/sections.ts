@@ -1,5 +1,5 @@
 export const HOME_TABS = [
-  { id: "overview", label: "Overview", href: "/overview" },
+  { id: "overview", label: "Overview", href: "/" },
   { id: "about", label: "About", href: "/about" },
   { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
@@ -8,7 +8,7 @@ export const SECTIONS = [
   {
     id: "home",
     label: "Home",
-    href: "/overview",
+    href: "/",
     tabs: HOME_TABS,
   },
   {
