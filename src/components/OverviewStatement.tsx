@@ -18,12 +18,12 @@ export function OverviewStatement() {
       data-reveal-gate={startDone ? "open" : "closed"}
       className="w-full"
     >
-      <h1 className="text-[clamp(1.875rem,3.4vw,3rem)] font-normal leading-[1.02] tracking-normal text-foreground">
+      <h1 className="text-[clamp(1.65rem,3.1vw,2.75rem)] font-medium leading-[1.05] tracking-[-0.035em] text-foreground">
         <span className={`block md:whitespace-nowrap ${REVEAL}`} style={revealDelay(0)}>
           {OVERVIEW_COPY.lineOne}
         </span>
         <span
-          className={`block md:whitespace-nowrap ${REVEAL}`}
+          className={`mt-1 block md:whitespace-nowrap ${REVEAL}`}
           style={revealDelay(1)}
         >
           {OVERVIEW_COPY.lineTwoLead}{" "}
