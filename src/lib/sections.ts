@@ -4,6 +4,14 @@ export const HOME_TABS = [
   { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
 
+export const TECH_TABS = [
+  { id: "tech-stack", label: "Tech stack" },
+  { id: "projects", label: "Projects" },
+  { id: "experiments", label: "Experiments" },
+] as const;
+
+export type TechTabId = (typeof TECH_TABS)[number]["id"];
+
 export const SECTIONS = [
   {
     id: "home",
@@ -20,11 +28,7 @@ export const SECTIONS = [
     id: "tech",
     label: "Tech",
     href: "/tech",
-    tabs: [
-      { id: "tech-stack", label: "Tech stack" },
-      { id: "projects", label: "Projects" },
-      { id: "experiments", label: "Experiments" },
-    ],
+    tabs: TECH_TABS,
   },
 ] as const;
 
