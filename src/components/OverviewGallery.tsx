@@ -25,7 +25,7 @@ export function OverviewGallery({ images }: OverviewGalleryProps) {
     const tileSize =
       Number.parseFloat(getComputedStyle(grid).getPropertyValue("--overview-tile")) ||
       58;
-    const radius = tileSize * 2.8;
+    const radius = tileSize * 2.1;
 
     const now = performance.now();
 
@@ -48,21 +48,32 @@ export function OverviewGallery({ images }: OverviewGalleryProps) {
       const popping = popUntil !== undefined && popUntil > now;
       if (popUntil !== undefined && popUntil <= now) popsRef.current.delete(image);
 
+      // Dark/mono tiles barely change on grayscale alone, so resting stays dim
+      // and active tiles get a brightness + saturation lift for real contrast.
+      const resting =
+        "grayscale(1) brightness(0.52) contrast(0.92) saturate(0)";
+      const active = (amount: number) => {
+        const grey = amount.toFixed(3);
+        const lift = (1.18 - amount * 0.18).toFixed(3);
+        const sat = (1.35 - amount * 1.35).toFixed(3);
+        return `grayscale(${grey}) brightness(${lift}) contrast(1.08) saturate(${sat})`;
+      };
+
       if (hoverAmount !== null) {
         image.style.transitionDelay = "0ms";
         image.style.transitionDuration = "180ms";
-        image.style.filter = `grayscale(${hoverAmount.toFixed(3)})`;
+        image.style.filter = active(hoverAmount);
         return;
       }
 
       if (popping) {
         image.style.transitionDelay = "0ms";
         image.style.transitionDuration = "220ms";
-        image.style.filter = "grayscale(0)";
+        image.style.filter = active(0);
         return;
       }
 
-      image.style.filter = "";
+      image.style.filter = resting;
       image.style.transitionDelay = "";
       image.style.transitionDuration = "";
     });
@@ -88,16 +99,13 @@ export function OverviewGallery({ images }: OverviewGalleryProps) {
           Number.parseFloat(
             getComputedStyle(grid).getPropertyValue("--overview-tile"),
           ) || 58;
-        const reach = tileSize * 2.35;
-        const bursts = 2;
-
-        for (let burst = 0; burst < bursts; burst++) {
-          const origin = tiles[Math.floor(Math.random() * tiles.length)];
-          if (!origin) continue;
+        const reach = tileSize * 1.35;
+        const origin = tiles[Math.floor(Math.random() * tiles.length)];
+        if (origin) {
           const originRect = origin.getBoundingClientRect();
           const originX = originRect.left + originRect.width / 2;
           const originY = originRect.top + originRect.height / 2;
-          const until = performance.now() + 520 + Math.random() * 420;
+          const until = performance.now() + 380 + Math.random() * 280;
 
           tiles.forEach((tile) => {
             const image = tile.querySelector("img");
@@ -109,19 +117,19 @@ export function OverviewGallery({ images }: OverviewGalleryProps) {
             );
             if (distance <= reach) popsRef.current.set(image, until);
           });
-        }
 
-        queuePaint();
-        const fadeTimer = window.setTimeout(() => {
-          fadeTimers.delete(fadeTimer);
           queuePaint();
-        }, 1300);
-        fadeTimers.add(fadeTimer);
+          const fadeTimer = window.setTimeout(() => {
+            fadeTimers.delete(fadeTimer);
+            queuePaint();
+          }, 1100);
+          fadeTimers.add(fadeTimer);
+        }
       }
-      timer = window.setTimeout(pop, 110 + Math.random() * 180);
+      timer = window.setTimeout(pop, 220 + Math.random() * 320);
     };
 
-    timer = window.setTimeout(pop, 100);
+    timer = window.setTimeout(pop, 180);
     return () => {
       window.clearTimeout(timer);
       fadeTimers.forEach((id) => window.clearTimeout(id));
@@ -156,13 +164,13 @@ export function OverviewGallery({ images }: OverviewGalleryProps) {
     <section
       aria-label="Design gallery"
       data-reveal-gate={startDone ? "open" : "closed"}
-      className="relative mt-16 min-h-[52vh] flex-1 overflow-hidden md:mt-20 md:min-h-0"
+      className="relative mt-16 overflow-hidden md:mt-20"
     >
       <div
         className="overflow-hidden [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{
           maxHeight:
-            "calc(var(--overview-tile, 58px) * 7 + 2.25rem)",
+            "calc(var(--overview-tile, 58px) * 5 + 1.5rem)",
         }}
       >
         <ul
@@ -192,7 +200,7 @@ export function OverviewGallery({ images }: OverviewGalleryProps) {
                 fill
                 quality={75}
                 sizes={image.shape === "wide" ? "280px" : "96px"}
-                className="object-cover grayscale transition-[filter] delay-500 duration-[1400ms] ease-out"
+                className="object-cover transition-[filter] delay-500 duration-[1400ms] ease-out [filter:grayscale(1)_brightness(0.52)_contrast(0.92)_saturate(0)]"
                 loading="eager"
               />
             </li>
